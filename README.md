@@ -1,6 +1,6 @@
 # The Copa Caliente
 
-A bilingual (English and Spanish) dashboard that scores all 104 matches of the 2026 FIFA World Cup (June 11 – July 19, 2026) by heat. For each match, the host city's gameday high is compared with that city's own 1961–1990 normal (ERA5), and the anomalies are averaged across the 16 host cities in the USA, Mexico and Canada.
+A bilingual (English and Spanish) dashboard that scores all 104 matches of the 2026 FIFA World Cup (June 11 – July 19, 2026) by heat. Each match gets a score from how much hotter the host city's gameday high was than its own 1961–1990 normal (ERA5). Scores are averaged per match, and the three host nations (USA, Mexico and Canada, 16 host cities) are ranked by them.
 
 Live site: https://copacaliente.kiosco.us/
 

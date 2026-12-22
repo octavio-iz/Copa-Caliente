@@ -23,7 +23,7 @@
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Copa Caliente — final standings of the 2026 World Cup scored by heat: Canada +3.6°C, Mexico +1.4°C, USA +0.9°C per match." />
+<meta property="og:image:alt" content="The Copa Caliente — final standings of the 2026 World Cup scored by heat: Canada +1.5°C, Mexico +0.6°C, USA +0.5°C per match." />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="es_419" />
 
@@ -32,7 +32,7 @@
 <meta name="twitter:title" content="The Copa Caliente — the 2026 World Cup, scored by heat" />
 <meta name="twitter:description" content="The 2026 World Cup, scored by heat: how far each host nation's gameday highs ran above its own 1961–1990 normal. A cup nobody wants to win." />
 <meta name="twitter:image" content="https://octavio-iz.github.io/Copa-Caliente/copa-caliente-card.png" />
-<meta name="twitter:image:alt" content="The Copa Caliente — final standings of the 2026 World Cup scored by heat: Canada +3.6°C, Mexico +1.4°C, USA +0.9°C per match." />
+<meta name="twitter:image:alt" content="The Copa Caliente — final standings of the 2026 World Cup scored by heat: Canada +1.5°C, Mexico +0.6°C, USA +0.5°C per match." />
 <style>
   @font-face{font-family:"Archivo Black";src:url("vendor/archivo-black-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;}
   :root{
@@ -358,7 +358,7 @@
     <p class="standfirst" data-i18n="standfirst">Three host nations. A cup no one wants to win. Each match gets a temperature score, based on how much hotter the host city's game day high was than its 1961–1990 normal. Scores are averaged by match, so hosting more games gives no advantage.</p>
   </header>
 
-  <noscript><p class="fwin" style="margin-top:20px">66 of 104 World Cup matches ran hotter than their host city's 1961–1990 normal. Canada finished highest of the three hosts at +3.6°C per match, over only 13 matches, ahead of Mexico (+1.4°C) and the USA (+0.9°C). The charts need JavaScript. / 66 de 104 partidos del Mundial fueron más calurosos que la normal 1961–1990 de su ciudad sede. Los gráficos necesitan JavaScript.</p></noscript>
+  <noscript><p class="fwin" style="margin-top:20px">60 of 104 World Cup matches ran hotter than their host city's 1961–1990 normal. Canada finished highest of the three hosts at +1.5°C per match, over only 13 matches, ahead of Mexico (+0.6°C) and the USA (+0.5°C). The charts need JavaScript. / 60 de 104 partidos del Mundial fueron más calurosos que la normal 1961–1990 de su ciudad sede. Los gráficos necesitan JavaScript.</p></noscript>
 
   <div class="tabrow">
     <nav class="tabs" role="tablist" aria-label="Dashboard sections" id="tablist">
@@ -396,7 +396,7 @@
   <div class="grid2">
   <section aria-labelledby="h-heat">
     <div class="shead"><h2 id="h-heat" data-i18n="heat_h">Two kinds of heat</h2></div>
-    <p class="kicker" data-i18n="heat_k">Unusual heat and heavy heat were in different places.</p>
+    <p class="kicker" data-i18n="heat_k">City by city, unusual heat and heavy heat were in different places.</p>
     <div class="panel">
       <div class="ex" id="ex-heat" tabindex="0" role="group"></div>
       <p class="readout" id="ro-heat" aria-live="polite"></p>
@@ -613,7 +613,7 @@ const TEAMS = {
   COD:{name:'DR Congo', es:'RD del Congo', capital:'Kinshasa', lat:-4.32, lon:15.31}
 };
 
-// ---- ERA5 per-date baselines (baselines.json, produced once by baseline-builder.html) ----
+// ---- ERA5 per-date baselines (baselines.json, made by scripts/build_baselines.py) ----
 // No fallback values: without a normal there is no score, so the page says it could not load.
 let BASE = null;
 const baselineFor = (k,d) => (BASE && BASE.cities[k] && BASE.cities[k][d]!=null) ? BASE.cities[k][d] : null;
@@ -908,7 +908,7 @@ en:{
   as_table:'See this chart as a table',
   map_hide:'Hide the map',
   heat_h:'Two kinds of heat',
-  heat_k:'Unusual heat and heavy heat were in different places. Further right is more unusual for the city; higher feels hotter.',
+  heat_k:'City by city, unusual heat and heavy heat were in different places. Further right is more unusual for the city; higher feels hotter.',
   heat_cap:'Feels like is a daily high for the city. It is not a safety measure, and not the temperature at kickoff.',
   heat_x:'difference from normal',
   heat_y:'feels-like high',
@@ -949,7 +949,7 @@ en:{
   cite_h:'How to cite',
   nofound:'No team matches that name.',
   nomatch:'No matches fit these filters.',
-  corrected:'Corrected December 22, 2026: three late matches (6, 20 and 36) had been filed a day early, which changed several averages and one record.',
+  corrected:'Corrected December 22, 2026: three late matches (6, 20 and 36) had been filed a day early, and the 1961–1990 normals had come from a different dataset (ERA5-Land) than the 2026 temperatures (ERA5). Both now use ERA5, which lowered most scores.',
   fx_less:'Show only the last eight',
   brand:'The Copa Caliente',
   eyebrow:'FIFA World Cup 26 · Jun 11 – Jul 19 · 104 matches · 16 cities',
@@ -1081,7 +1081,7 @@ es:{
   as_table:'Ver este gráfico como tabla',
   map_hide:'Ocultar el mapa',
   heat_h:'Dos tipos de calor',
-  heat_k:'El calor inusual y el calor pesado se dieron en lugares distintos. Más a la derecha, más inusual para la ciudad; más arriba, mayor sensación térmica.',
+  heat_k:'Ciudad por ciudad, el calor inusual y el calor pesado se dieron en lugares distintos. Más a la derecha, más inusual para la ciudad; más arriba, mayor sensación térmica.',
   heat_cap:'La sensación térmica es la máxima diaria de la ciudad. No es una medida de seguridad ni la temperatura a la hora del partido.',
   heat_x:'diferencia con lo normal',
   heat_y:'sensación térmica máxima',
@@ -1122,7 +1122,7 @@ es:{
   cite_h:'Cómo citar',
   nofound:'Ninguna selección coincide con ese nombre.',
   nomatch:'Ningún partido cumple estos filtros.',
-  corrected:'Corregido el 22 de diciembre de 2026: tres partidos nocturnos (6, 20 y 36) figuraban un día antes, lo que cambió varios promedios y un récord.',
+  corrected:'Corregido el 22 de diciembre de 2026: tres partidos nocturnos (6, 20 y 36) figuraban un día antes, y las normales de 1961–1990 venían de un conjunto de datos (ERA5-Land) distinto del de las temperaturas de 2026 (ERA5). Ahora ambas usan ERA5, lo que bajó la mayoría de los valores.',
   fx_less:'Ver solo los últimos ocho',
   brand:'La Copa Caliente',
   eyebrow:'Copa Mundial FIFA 26 · 11 jun – 19 jul · 104 partidos · 16 ciudades',
@@ -1835,17 +1835,19 @@ function renderTrend(){
 function renderTakeaways(){
   const ms = MATCHES.filter(m=>isPlayed(m) && m.feels!=null), el = byId('takeaways');
   if(!ms.length){ el.innerHTML = `<li>${T('t_none')}</li>`; return; }
-  const top = ms.reduce((b,m)=>anomalyOf(m)>anomalyOf(b)?m:b), mean = (a,f)=>a.reduce((x,m)=>x+f(m),0)/a.length;
+  const mean = (a,f)=>a.reduce((x,m)=>x+f(m),0)/a.length;
   const humid = Object.keys(CITIES).filter(k=>!isAC(k)).map(k=>{ const c = ms.filter(m=>m.city===k); return {k, f:mean(c,m=>m.feels), t:mean(c,m=>m.gameday), a:r1(mean(c,anomalyOf))}; }).sort((a,b)=>b.f-a.f)[0];
+  // the city furthest above its own normal, with its hottest day
+  const far = Object.keys(CITIES).map(k=>{ const c = ms.filter(m=>m.city===k); return {k, t:mean(c,m=>m.gameday), a:r1(mean(c,anomalyOf)), top:c.reduce((b,m)=>anomalyOf(m)>anomalyOf(b)?m:b)}; }).sort((a,b)=>b.a-a.a)[0];
   const L = 35, hot = ms.filter(m=>m.feels>=L), ac = hot.filter(m=>isAC(m.city)).length, es = isES();
   const items = es ? [
     [`Planifica también para la humedad. ${cName(humid.k)} promedió ${fmtT(humid.t)} de máxima, pero ${fmtT(humid.f)} de sensación térmica.`,'results.json → tmax, feels_max'],
     [`Los estadios con aire acondicionado recibieron ${ac} de los ${hot.length} partidos con sensación térmica exterior de ${fmtT(L)} o más. Los otros ${hot.length-ac} no lo tenían.`,'results.json → feels_max; index.html → CITIES.roof'],
-    [`Las ciudades más frescas también necesitan un plan. ${cName(top.city)} llegó a ${fmtA(anomalyOf(top))} sobre lo normal el ${dfmt(top.date)}.`,'results.json → tmax; baselines.json → cities']
+    [`Las ciudades más frescas también necesitan un plan. ${cName(far.k)} promedió ${fmtT(far.t)} de máxima, pero eso fue ${fmtA(far.a)} frente a lo normal, y llegó a ${fmtA(anomalyOf(far.top))} el ${dfmt(far.top.date)}.`,'results.json → tmax; baselines.json → cities']
   ] : [
     [`Plan for humidity, not only temperature. ${cName(humid.k)} averaged a high of ${fmtT(humid.t)}, but it felt like ${fmtT(humid.f)}.`,'results.json → tmax, feels_max'],
     [`Air-conditioned stadiums hosted ${ac} of the ${hot.length} matches where it felt like ${fmtT(L)} or more outside. The other ${hot.length-ac} had no air conditioning.`,'results.json → feels_max; index.html → CITIES.roof'],
-    [`Cooler cities need a heat plan too. ${cName(top.city)} reached ${fmtA(anomalyOf(top))} above normal on ${dfmt(top.date)}.`,'results.json → tmax; baselines.json → cities']
+    [`Cooler cities need a heat plan too. ${cName(far.k)} averaged a high of only ${fmtT(far.t)}, but that was ${fmtA(far.a)} from normal, and it reached ${fmtA(anomalyOf(far.top))} on ${dfmt(far.top.date)}.`,'results.json → tmax; baselines.json → cities']
   ];
   el.innerHTML = items.map(([t,src])=>`<li>${t}<span class="src">${src}</span></li>`).join('');
 }

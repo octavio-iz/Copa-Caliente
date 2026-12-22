@@ -4,7 +4,12 @@ The 2026 FIFA World Cup (June 11 – July 19, 2026), scored by heat. A bilingual
 
 This is the final record of the tournament. The numbers change only when an error is corrected.
 
-**Corrected December 22, 2026.** Matches 6, 20 and 36 are late kickoffs that had been filed a day early. With the right dates, 66 matches (not 67) ran above normal, Canada averages +3.6°C (was +3.3), Mexico +1.4 (was +1.7), and 41 of 48 capitals ran above normal (was 40).
+**Corrected December 22, 2026.** Two errors, both fixed:
+
+1. Matches 6, 20 and 36 are late kickoffs that had been filed a day early.
+2. The 1961–1990 normals came from ERA5-Land, a finer dataset, while the 2026 temperatures came from ERA5. The two can differ by several degrees near water: in Toronto the old normals were about 3.7°C too low for a fair comparison. Both sides now use ERA5.
+
+Together they moved the count of matches above normal from 67 to 60, Canada from +3.3 to +1.5°C, Mexico from +1.7 to +0.6, the USA from +0.9 to +0.5, and the CAPSWAS.
 
 Page: https://octavio-iz.github.io/Copa-Caliente/
 
@@ -13,11 +18,12 @@ Page: https://octavio-iz.github.io/Copa-Caliente/
 - `index.html`: the whole dashboard. No build step.
 - `vendor/`: D3, TopoJSON, the country outlines and the title font, with their licenses. The page loads nothing from other sites unless `results.json` is missing.
 - `results.json`: the final gameday temperatures, from the ERA5 archive. Made by `scripts/build_results.py`.
-- `baselines.json`: each host city's and capital's 1961–1990 normal for every tournament date (ERA5, ±7-day window), plus the pre-season numbers.
+- `baselines.json`: each host city's and capital's 1961–1990 normal for every tournament date (ERA5, ±7-day window), plus the pre-season numbers. Made by `scripts/build_baselines.py`.
 - `news.json`: the reading list, from before the opening match to two weeks after the final (Aug 2, 2026). Items may carry a one-line `summary` and `summary_es`.
 - `copa-caliente-card.png`: the link-preview image.
 - `scripts/build_results.py`: pulls the final temperatures and writes `results.json`.
 - `.github/workflows/build-results.yml`: runs the script on GitHub and commits `results.json`.
+- `scripts/build_baselines.py`: downloads the 1961–1990 daily highs again, works out the normals and lists any difference from `baselines.json`. Its header explains how to run it (about two and a half hours, because the free weather service limits the speed).
 - `scripts/check_numbers.py`: works out the main numbers again from the data files and checks the places where they are typed by hand.
 
 ## Rebuilding results.json
@@ -46,7 +52,7 @@ It needs Python 3.8 or newer and an internet connection, nothing else. If `resul
 | Top 10 matches: High, vs normal, Feels like | top 10 by score, temperature or feels-like | `tmax`, the score, and `results.json` → `matches[id].feels_max` |
 | Capital scores (fixtures and World Table) | capital's high on that matchday minus its normal | `results.json` → `capitals[code][date]`, minus `baselines.json` → `capitals[code][date]` |
 | "X of 48 capitals above normal" | count of nations whose average capital score, rounded to 0.1°C as shown, is above 0 | same |
-| Pre-season form, "since USA '94 / México '86" | stored values | `baselines.json` → `preseason`, `since` |
+| Pre-season form, "since USA '94 / México '86" | June–July average of the host cities: 1991–2020 minus 1961–1990; and 2016–2025 minus the ten years up to that World Cup | `baselines.json` → `preseason`, `since` |
 | City card normal | average of the city's normals over the tournament | `baselines.json` → `cities[city]` |
 | 39 days, 34 matchdays | June 11 to July 19; five of those days had no match | fixed dates |
 | Knockout teams and the final result | as published by FIFA | FIFA, "World Cup 2026 Knockout Stages: All the results up to the final" |

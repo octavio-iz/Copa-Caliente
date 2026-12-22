@@ -67,43 +67,57 @@
     "date": "Jun 13, 2026",
     "outlet": "AccuWeather",
     "title": "World Cup 2026 weather updates: forecasts for key matches, stadium conditions and fan impacts",
-    "url": "https://www.accuweather.com/en/sports/live-news/world-cup-2026-weather-updates-forecasts-for-key-matches-stadium-conditions-and-fan-impacts/1898671"
+    "url": "https://www.accuweather.com/en/sports/live-news/world-cup-2026-weather-updates-forecasts-for-key-matches-stadium-conditions-and-fan-impacts/1898671",
+    "summary": "Live blog on heat, storms, lightning delays and smoke at the host cities.",
+    "summary_es": "Blog en vivo sobre calor, tormentas, demoras por rayos y humo en las ciudades sede."
   },
   {
     "date": "Jun 13, 2026",
     "outlet": "Yahoo Sports",
     "title": "Here are the temperatures for every World Cup game with excessive heat in forecasts",
-    "url": "https://sports.yahoo.com/articles/temperatures-every-world-cup-game-073001417.html"
+    "url": "https://sports.yahoo.com/articles/temperatures-every-world-cup-game-073001417.html",
+    "summary": "Lists the opening weekend's games with forecast highs near 90°F (32°C).",
+    "summary_es": "Lista los partidos del primer fin de semana con máximas previstas cercanas a 32 °C."
   },
   {
     "date": "Jun 12, 2026",
     "outlet": "ESPN",
     "title": "Why are there drinks breaks at the 2026 World Cup, and why has FIFA been criticised?",
-    "url": "https://www.espn.com/soccer/story?id=48945011"
+    "url": "https://www.espn.com/soccer/story?id=48945011",
+    "summary": "Each match has two three-minute hydration breaks. Critics question the lost flow and the commercial motives.",
+    "summary_es": "Cada partido tiene dos pausas de hidratación de tres minutos. Los críticos cuestionan el ritmo perdido y los motivos comerciales."
   },
   {
     "date": "Jun 12, 2026",
     "outlet": "ESPN",
     "title": "Inside England's World Cup prep: Tuchel's squad survive storms, heat in Florida",
-    "url": "https://www.espn.com/soccer/story/_/id/49029911/inside-england-world-cup-prep-thomas-tuchel-squad-survive-storms-heat-florida"
+    "url": "https://www.espn.com/soccer/story/_/id/49029911/inside-england-world-cup-prep-thomas-tuchel-squad-survive-storms-heat-florida",
+    "summary": "England's camp in Florida, through storms and heat, before moving to its Kansas City base.",
+    "summary_es": "La concentración de Inglaterra en Florida, entre tormentas y calor, antes de ir a su base en Kansas City."
   },
   {
     "date": "Jun 12, 2026",
     "outlet": "Chris Gloninger (Substack)",
     "title": "FIFA Moved a World Cup for the Heat. Then Scheduled One in Miami in July.",
-    "url": "https://chrisgloninger.substack.com/p/fifa-moved-a-world-cup-for-the-heat"
+    "url": "https://chrisgloninger.substack.com/p/fifa-moved-a-world-cup-for-the-heat",
+    "summary": "A meteorologist argues that rising temperatures make some US matches dangerous, and that coverage largely ignores it.",
+    "summary_es": "Un meteorólogo sostiene que el aumento de las temperaturas vuelve peligrosos algunos partidos en EE. UU. y que la cobertura casi no lo menciona."
   },
   {
     "date": "Jun 10, 2026",
     "outlet": "Planet Soccer (Substack)",
     "title": "The World Cup faces its toughest opponent: extreme heat",
-    "url": "https://planetsoccer.substack.com/p/the-world-cup-faces-its-toughest"
+    "url": "https://planetsoccer.substack.com/p/the-world-cup-faces-its-toughest",
+    "summary": "How extreme heat threatens players and fans, and how FIFA is adapting.",
+    "summary_es": "Cómo el calor extremo amenaza a jugadores y aficionados, y cómo se adapta la FIFA."
   },
   {
     "date": "Jun 8, 2026",
     "outlet": "Al Jazeera",
     "title": "How extreme weather and heat could affect players at World Cup 2026",
-    "url": "https://www.aljazeera.com/sports/2026/6/8/how-extreme-weather-and-heat-could-affect-players-at-world-cup-2026"
+    "url": "https://www.aljazeera.com/sports/2026/6/8/how-extreme-weather-and-heat-could-affect-players-at-world-cup-2026",
+    "summary": "About a quarter of the games could be played in very hot conditions.",
+    "summary_es": "Cerca de una cuarta parte de los partidos podría jugarse con mucho calor."
   },
   {
     "date": "Jun 4, 2026",
@@ -125,7 +139,9 @@
     "date": "Jun 2026",
     "outlet": "Climate Central",
     "title": "2026 World Cup: climate change boosts performance-impairing heat at nearly every match",
-    "url": "https://www.climatecentral.org/climate-matters/world-cup-matches"
+    "url": "https://www.climatecentral.org/climate-matters/world-cup-matches",
+    "summary": "Climate change raised the odds of performance-impairing heat at 97 of 104 matches.",
+    "summary_es": "El cambio climático elevó la probabilidad de calor que afecta el rendimiento en 97 de los 104 partidos."
   },
   {
     "date": "Jun 2026",
@@ -137,13 +153,17 @@
     "date": "Jun 2026",
     "outlet": "Climate Central",
     "title": "2026 World Cup Stadiums: Extreme Heat Rising",
-    "url": "https://www.climatecentral.org/climate-matters/world-cup-stadiums"
+    "url": "https://www.climatecentral.org/climate-matters/world-cup-stadiums",
+    "summary": "Attributes 49% of extremely hot June and July days at the stadiums since 1970 to climate change.",
+    "summary_es": "Atribuye al cambio climático el 49% de los días de calor extremo de junio y julio en los estadios desde 1970."
   },
   {
     "date": "May 30, 2026",
     "outlet": "Inside Climate News",
     "title": "The 2026 World Cup Will Feature a Villainous Player: Extreme Heat",
-    "url": "https://insideclimatenews.org/news/30052026/fifa-world-cup-extreme-heat/"
+    "url": "https://insideclimatenews.org/news/30052026/fifa-world-cup-extreme-heat/",
+    "summary": "Nearly a quarter of the games may be played in dangerous temperatures. Athletes ask FIFA to update its rules.",
+    "summary_es": "Casi una cuarta parte de los partidos podría jugarse con temperaturas peligrosas. Deportistas piden a la FIFA que actualice sus reglas."
   },
   {
     "date": "May 14, 2026",
@@ -157,30 +177,40 @@
     "date": "May 2026",
     "outlet": "Scientific American",
     "title": "2026 FIFA World Cup players and fans at risk of extreme heat, climate scientists warn",
-    "url": "https://www.scientificamerican.com/article/2026-fifa-world-cup-players-and-fans-at-risk-of-extreme-heat-climate-scientists-warn/"
+    "url": "https://www.scientificamerican.com/article/2026-fifa-world-cup-players-and-fans-at-risk-of-extreme-heat-climate-scientists-warn/",
+    "summary": "Scientists warn that heat at about a quarter of the matches may threaten players and fans.",
+    "summary_es": "Científicos advierten que el calor en cerca de una cuarta parte de los partidos puede poner en riesgo a jugadores y aficionados."
   },
   {
     "date": "Jul 2025",
     "outlet": "Sunday Strategy (Substack)",
     "title": "In 2026, Can Sports Shift How We See Climate Change?",
-    "url": "https://thesundaystrategy.substack.com/p/in-2026-can-sports-shift-how-we-see"
+    "url": "https://thesundaystrategy.substack.com/p/in-2026-can-sports-shift-how-we-see",
+    "summary": "On whether sports can move fans from climate awareness to action.",
+    "summary_es": "Sobre si el deporte puede llevar a los aficionados de la conciencia climática a la acción."
   },
   {
     "date": "2025",
     "outlet": "Brunel University London",
     "title": "FIFA must rethink 2026 World Cup fixtures to protect players from extreme heat",
-    "url": "https://www.brunel.ac.uk/news-and-events/news/articles/Rethink-2026-World-Cup-to-protect-players-from-extreme-heat"
+    "url": "https://www.brunel.ac.uk/news-and-events/news/articles/Rethink-2026-World-Cup-to-protect-players-from-extreme-heat",
+    "summary": "Researchers found that 14 of the 16 stadiums could exceed 28°C on the WBGT heat stress scale.",
+    "summary_es": "Investigadores hallaron que 14 de los 16 estadios podrían superar los 28 °C en la escala de estrés térmico WBGT."
   },
   {
     "date": "2025",
     "outlet": "Soccerway",
     "title": "FIFPRO consider 20-minute half-times, more cooling breaks to combat serious heat",
-    "url": "https://www.soccerway.com/news/soccer-fifa-club-world-cup-fifpro-consider-20-minute-half-times-more-cooling-breaks-to-combat-serious-heat/QN1kDhW0"
+    "url": "https://www.soccerway.com/news/soccer-fifa-club-world-cup-fifpro-consider-20-minute-half-times-more-cooling-breaks-to-combat-serious-heat/QN1kDhW0",
+    "summary": "The players' union considers 20-minute half-times and more cooling breaks.",
+    "summary_es": "El sindicato de futbolistas considera descansos de 20 minutos y más pausas de enfriamiento."
   },
   {
     "date": "Nov 2024",
     "outlet": "Scientific Reports (journal)",
     "title": "Study: ten of sixteen 2026 World Cup venues at very high risk of extreme heat stress",
-    "url": "https://doaj.org/article/cda56c988f5f45dea5480b91d3d160f6"
+    "url": "https://doaj.org/article/cda56c988f5f45dea5480b91d3d160f6",
+    "summary": "The study behind the \"ten of sixteen venues\" figure for very high heat stress risk.",
+    "summary_es": "El estudio del que sale la cifra de \"diez de dieciséis sedes\" con riesgo muy alto de estrés térmico."
   }
 ]

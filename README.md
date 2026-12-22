@@ -1,14 +1,55 @@
-# The Copa Caliente
+# The Copa Caliente / La Copa Caliente
 
-A bilingual (English and Spanish) dashboard that scores all 104 matches of the 2026 FIFA World Cup (June 11 – July 19, 2026) by heat. Each match gets a score from how much hotter the host city's gameday high was than its own 1961–1990 normal (ERA5). Scores are averaged per match, and the three host nations (USA, Mexico and Canada, 16 host cities) are ranked by them.
+The 2026 FIFA World Cup (June 11 – July 19, 2026), scored by heat. A bilingual (English and Spanish) dashboard that rates all 104 matches by how much hotter the host city's gameday high was than its own 1961–1990 normal, then ranks the three host nations (USA, Mexico and Canada, 16 host cities) by their average per match. A cup nobody wants to win.
 
-Live site: https://copacaliente.kiosco.us/
+This is the final record of the tournament. Nothing on the page changes any more.
 
-## What's here
+Page: https://octavio-iz.github.io/Copa-Caliente/
 
-- `index.html`: the whole dashboard in one file, with a D3 tournament trend chart.
-- `baselines.json`: each host city's 1961–1990 normals.
-- `news.json`: the newsfeed shown on the page.
+## Files
+
+- `index.html`: the whole dashboard in one file (D3 and TopoJSON from public CDNs). No build step.
+- `results.json`: the final gameday temperatures, from the ERA5 archive. Made by `scripts/build_results.py`.
+- `baselines.json`: each host city's and capital's 1961–1990 normal for every tournament date (ERA5, ±7-day window), plus the pre-season numbers.
+- `news.json`: the reading list.
 - `copa-caliente-card.png`: the link-preview image.
+- `scripts/build_results.py`: pulls the final temperatures and writes `results.json`.
+- `.github/workflows/build-results.yml`: runs the script on GitHub and commits `results.json`.
 
-Data: Open-Meteo and ERA5 reanalysis.
+## Rebuilding results.json
+
+Either run it on GitHub (Actions tab, "Build results.json", Run workflow) or on your computer:
+
+```
+python3 scripts/build_results.py
+```
+
+It needs Python 3.8 or newer and an internet connection, nothing else. If `results.json` is missing, the page asks the same ERA5 archive from the visitor's browser and offers a "Save results.json" button in the footer.
+
+## Where every number comes from
+
+| On the page | How it's worked out | Source |
+|---|---|---|
+| Match score (anomaly) | gameday high minus that city's normal for that date | `results.json` → `matches[id].tmax`, minus `baselines.json` → `cities[city][date]` |
+| Host nation score, winner of the cup | average of its matches' scores | same as above, matches in that nation's cities |
+| Played count, city averages, form chips (last 5) | counts and averages of match scores | same |
+| Average anomaly across all matches, "X / N hotter than normal" | average, and count of scores above 0 | same |
+| Hottest host city | city with the highest average match score | same |
+| Golden Heat award | single highest match score | same |
+| Tournament trend | daily and running average per nation | same |
+| 10 hottest matches: High, vs normal, Feels like | top 10 match scores | `tmax`, the score, and `results.json` → `matches[id].feels_max` |
+| Capital scores (fixtures and World Table) | capital's high on that matchday minus its normal | `results.json` → `capitals[code][date]`, minus `baselines.json` → `capitals[code][date]` |
+| "X of 48 capitals above normal" | count of nations whose average capital score is above 0 | same |
+| Pre-season form, "since USA '94 / México '86" | stored values | `baselines.json` → `preseason`, `since` |
+| City card normal | average of the city's normals over the tournament | `baselines.json` → `cities[city]` |
+| 39 matchdays | June 11 to July 19 | fixed dates |
+| Knockout teams and the final result | as published by FIFA | FIFA, "World Cup 2026 Knockout Stages: All the results up to the final" |
+
+## Method and limits
+
+- Gameday highs and normals both come from the ERA5 reanalysis (ECMWF / Copernicus) through Open-Meteo, so the comparison is like for like.
+- This is city heat, not pitch heat: one reading per city from a grid about 25–30 km wide. Several venues are roofed or climate-controlled.
+- The score uses air temperature only. "Feels like" is Open-Meteo's apparent temperature, shown for context. It is not a wet-bulb globe temperature (WBGT).
+- Each capital is sampled only on its team's matchdays, three to eight days, so any single World Table rank is mostly weather.
+
+Data: Open-Meteo (CC BY 4.0), ERA5 by ECMWF / Copernicus. Made by Octavio Izaurralde.

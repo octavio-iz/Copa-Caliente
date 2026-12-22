@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#FBFBF8" />
-<title>The Copa Caliente — 2026 World Cup heat anomaly tracker</title>
+<title>The Copa Caliente — the 2026 World Cup, scored by heat</title>
 
-<meta name="description" content="The 2026 World Cup, scored by heat: how far each host nation's gameday highs run above its own 1961–1990 normal, averaged per match. A cup nobody wants to win." />
-<link rel="canonical" href="https://copacaliente.kiosco.us/" />
+<meta name="description" content="The 2026 World Cup, scored by heat: how far each host nation's gameday highs ran above its own 1961–1990 normal, averaged per match. A cup nobody wants to win." />
+<link rel="canonical" href="https://octavio-iz.github.io/Copa-Caliente/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%23161616'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='7'%20fill='%23D64545'/%3E%3C/svg%3E" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="The Copa Caliente" />
-<meta property="og:title" content="The Copa Caliente — 2026 World Cup heat anomaly tracker" />
-<meta property="og:description" content="The 2026 World Cup, scored by heat: how far each host nation's gameday highs run above its own 1961–1990 normal, averaged per match. A cup nobody wants to win." />
-<meta property="og:url" content="https://copacaliente.kiosco.us/" />
-<meta property="og:image" content="https://copacaliente.kiosco.us/copa-caliente-card.png" />
-<meta property="og:image:secure_url" content="https://copacaliente.kiosco.us/copa-caliente-card.png" />
+<meta property="og:title" content="The Copa Caliente — the 2026 World Cup, scored by heat" />
+<meta property="og:description" content="The 2026 World Cup, scored by heat: how far each host nation's gameday highs ran above its own 1961–1990 normal, averaged per match. A cup nobody wants to win." />
+<meta property="og:url" content="https://octavio-iz.github.io/Copa-Caliente/" />
+<meta property="og:image" content="https://octavio-iz.github.io/Copa-Caliente/copa-caliente-card.png" />
+<meta property="og:image:secure_url" content="https://octavio-iz.github.io/Copa-Caliente/copa-caliente-card.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -28,16 +28,16 @@
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="The Copa Caliente — 2026 World Cup heat anomaly tracker" />
-<meta name="twitter:description" content="The 2026 World Cup, scored by heat: how far each host nation's gameday highs run above its own 1961–1990 normal. A cup nobody wants to win." />
-<meta name="twitter:image" content="https://copacaliente.kiosco.us/copa-caliente-card.png" />
+<meta name="twitter:title" content="The Copa Caliente — the 2026 World Cup, scored by heat" />
+<meta name="twitter:description" content="The 2026 World Cup, scored by heat: how far each host nation's gameday highs ran above its own 1961–1990 normal. A cup nobody wants to win." />
+<meta name="twitter:image" content="https://octavio-iz.github.io/Copa-Caliente/copa-caliente-card.png" />
 <meta name="twitter:image:alt" content="The Copa Caliente — the 2026 World Cup scored by host-city heat anomaly, three host nations ranked." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600&family=Archivo:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --paper:#FBFBF8; --surface:#FFFFFF; --ink:#161616; --muted:#5A5F66; --faint:#8E939B;
+    --paper:#FBFBF8; --surface:#FFFFFF; --ink:#161616; --muted:#5A5F66; --faint:#63676E;
     --line:#E5E5DE; --line2:#D2D2C9;
     --cold:#2166AC; --cool:#74ADD1; --neutral:#9AA0A6; --warm:#EFA94A; --hot:#E07B39; --vhot:#D64545; --xhot:#8C2B2B;
     --heatzone:#FBEDE7; --coolzone:#EDF3FA;
@@ -68,14 +68,14 @@
   .units button[aria-pressed="true"]{background:var(--ink);color:var(--paper);}
 
   .preview{margin-top:18px;border:1.5px dashed var(--line2);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:var(--surface);}
-  .preview .lab{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.05em;}
+  .preview .lab{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.05em;}
   .preview button{font-family:var(--mono);font-size:12px;padding:5px 11px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;color:var(--muted);cursor:pointer;}
   .preview button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:var(--surface);font-weight:500;}
 
   section{margin-top:48px;}
   .shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
   h2{font-family:var(--cond);font-weight:600;font-size:22px;letter-spacing:.1em;text-transform:uppercase;margin:0;}
-  .shead .note{font-family:var(--mono);font-size:11.5px;color:var(--faint);}
+  .shead .note{font-family:var(--mono);font-size:12px;color:var(--faint);}
   .kicker{font-size:14px;color:var(--muted);margin:0 0 16px;max-width:64ch;}
 
   .pre{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
@@ -87,8 +87,8 @@
   .flag svg{display:block;width:100%;height:100%;}
   .flag.sm{width:19px;height:12.5px;}
   .pcard .v{font-family:var(--mono);font-weight:500;font-size:30px;color:var(--vhot);line-height:1.15;margin:2px 0;}
-  .pcard .since{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--line);}
-  .pcard .m{font-family:var(--mono);font-size:10.5px;color:var(--faint);line-height:1.5;}
+  .pcard .since{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--line);}
+  .pcard .m{font-family:var(--mono);font-size:12px;color:var(--faint);line-height:1.5;}
 
   .ncards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
   .ncard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--neutral);border-radius:0 0 10px 10px;padding:11px 13px;}
@@ -101,19 +101,19 @@
   .ncard .nm{font-family:var(--cond);font-weight:600;font-size:16px;letter-spacing:.06em;text-transform:uppercase;}
   .ncard .v{font-family:var(--mono);font-weight:500;font-size:28px;line-height:1.2;margin:3px 0 1px;white-space:nowrap;}
   .ncard .v .dag{font-size:12px;color:var(--faint);vertical-align:super;}
-  .ncard .meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);}
+  .ncard .meta{font-family:var(--mono);font-size:12px;color:var(--muted);}
   .ncard .formrow{display:flex;gap:3px;margin:8px 0;}
-  .ncard .cities{font-family:var(--mono);font-size:10.5px;color:var(--faint);line-height:1.8;border-top:1px solid var(--line);padding-top:7px;margin-top:2px;}
+  .ncard .cities{font-family:var(--mono);font-size:12px;color:var(--faint);line-height:1.8;border-top:1px solid var(--line);padding-top:7px;margin-top:2px;}
   .ncard.zone-heat .cities{border-top-color:#E8CCC1;}
   .ncard.zone-cool .cities{border-top-color:#C9D7E7;}
   .chip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:4px;
-    font-family:var(--cond);font-weight:600;font-size:11px;color:#fff;}
+    font-family:var(--cond);font-weight:600;font-size:12px;color:#fff;}
   .chip.empty{background:transparent;border:1px dashed var(--line2);color:var(--line2);}
-  .tfoot{font-family:var(--mono);font-size:11px;color:var(--faint);padding:12px 2px 0;display:flex;gap:6px 22px;flex-wrap:wrap;}
+  .tfoot{font-family:var(--mono);font-size:12px;color:var(--faint);padding:12px 2px 0;display:flex;gap:6px 22px;flex-wrap:wrap;}
 
   .record{margin:0 0 16px;background:linear-gradient(135deg,#FFF9E8,#FCEECF);border:1.5px solid #DFB14A;border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;box-shadow:0 1px 12px rgba(223,177,74,.3);}
   .record .rtx{flex:1;min-width:200px;}
-  .record .rl{font-family:var(--cond);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#9A6E14;}
+  .record .rl{font-family:var(--cond);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#7E5A0F;}
   .record .rrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:2px;}
   .record .rv{font-family:var(--mono);font-weight:500;font-size:24px;}
   .record .rm{font-size:13px;color:var(--muted);}
@@ -132,7 +132,7 @@
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
   #map{width:100%;}
   #map svg{display:block;width:100%;height:auto;}
-  .legend{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--muted);align-items:center;}
+  .legend{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted);align-items:center;}
   .legend .sw{width:11px;height:11px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px;}
   .legend .ring{background:transparent;border:2.5px solid var(--hot);}
   .cap{font-size:12.5px;color:var(--faint);margin:10px 0 0;}
@@ -140,27 +140,27 @@
   .citycard.open{display:block;}
   .citycard .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
   .citycard .nm{font-family:var(--cond);font-weight:600;font-size:18px;letter-spacing:.06em;text-transform:uppercase;}
-  .citycard .sub{font-family:var(--mono);font-size:11px;color:var(--faint);}
-  .citycard button{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:3px 10px;cursor:pointer;color:var(--muted);}
+  .citycard .sub{font-family:var(--mono);font-size:12px;color:var(--faint);}
+  .citycard button{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:3px 10px;cursor:pointer;color:var(--muted);}
   .citycard ul{list-style:none;margin:10px 0 0;padding:0;}
   .citycard li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line);}
   .citycard li:first-child{border-top:0;}
-  .citycard li .d{font-family:var(--mono);font-size:11.5px;color:var(--faint);min-width:52px;}
+  .citycard li .d{font-family:var(--mono);font-size:12px;color:var(--faint);min-width:52px;}
   .citycard li .t{flex:1;}
   .citycard li .a{font-family:var(--mono);font-weight:500;}
 
   .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;}
   .mc{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 12px;display:flex;flex-direction:column;}
   .mc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px;}
-  .mc .d{font-family:var(--mono);font-size:10px;color:var(--faint);}
+  .mc .d{font-family:var(--mono);font-size:12px;color:var(--faint);}
   .mc .teams{font-size:13.5px;font-weight:500;line-height:1.35;}
   .mc .bot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:2px;}
-  .mc .loc{font-family:var(--mono);font-size:10px;color:var(--faint);flex:1;min-width:0;}
+  .mc .loc{font-family:var(--mono);font-size:12px;color:var(--faint);flex:1;min-width:0;}
   .mc .anom{font-family:var(--mono);font-weight:500;font-size:14.5px;white-space:nowrap;}
-  .mc .clash{font-family:var(--mono);font-size:10px;color:var(--faint);border-top:1px dashed var(--line);margin-top:7px;padding-top:5px;}
-  .pill{font-family:var(--cond);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;padding:3px 9px;white-space:nowrap;border:1px solid transparent;}
+  .mc .clash{font-family:var(--mono);font-size:12px;color:var(--faint);border-top:1px dashed var(--line);margin-top:7px;padding-top:5px;}
+  .pill{font-family:var(--cond);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;padding:3px 9px;white-space:nowrap;border:1px solid transparent;}
   .pill.final{color:var(--muted);background:var(--paper);border-color:var(--line2);}
-  .pill.live{color:#fff;background:var(--vhot);}
+  .pill.nodata{color:var(--muted);background:#F1F1EC;border-color:var(--line2);}
   .pill.forecast{color:#7A5A12;background:#FBF0DA;border-color:#EAD9AE;}
   .pill.scheduled{color:var(--faint);background:var(--paper);border-color:var(--line);}
 
@@ -178,19 +178,19 @@
   .wrow .wpos{font-family:var(--disp);font-size:14px;color:var(--faint);text-align:center;}
   .code3{font-family:var(--cond);font-weight:600;font-size:12.5px;letter-spacing:.08em;border:1.5px solid var(--ink);border-radius:4px;padding:1px 5px;text-align:center;}
   .wrow .wn{font-size:13.5px;line-height:1.35;}
-  .wrow .wn .wcap{font-family:var(--mono);font-size:10px;color:var(--faint);margin:0;}
+  .wrow .wn .wcap{font-family:var(--mono);font-size:12px;color:var(--faint);margin:0;}
   .wrow .wp{font-family:var(--mono);font-size:12px;text-align:right;color:var(--muted);}
   .wrow .wa{font-family:var(--mono);font-weight:500;font-size:15px;text-align:right;}
   .wgap{display:flex;justify-content:center;padding:7px;border-top:1px solid var(--line);}
   .wrow.open{background:var(--panelhover);}
   .wrow .wchev{font-family:var(--mono);font-size:13px;color:var(--faint);text-align:center;}
   .wexp{padding:2px 14px 14px;background:var(--panelhover);}
-  .wexp .xh{font-family:var(--cond);font-weight:600;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 7px;}
+  .wexp .xh{font-family:var(--cond);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 7px;}
   .wexp .xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:5px 16px;}
-  .wexp .xd{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:11.5px;border-bottom:1px dotted var(--line2);padding-bottom:3px;}
+  .wexp .xd{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:12px;border-bottom:1px dotted var(--line2);padding-bottom:3px;}
   .wexp .xd .xdate{color:var(--muted);}
-  .wexp .xmeta{font-family:var(--mono);font-size:11px;color:var(--faint);margin:9px 0 0;line-height:1.5;}
-  .wgap button{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--muted);}
+  .wexp .xmeta{font-family:var(--mono);font-size:12px;color:var(--faint);margin:9px 0 0;line-height:1.5;}
+  .wgap button{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--muted);}
   @media (max-width:480px){ .wrow{grid-template-columns:30px 42px 1fr 76px;} .wrow .wp{display:none;} }
 
   .mc:hover,.nrow:hover,.wrow:hover{background:var(--panelhover);}
@@ -218,17 +218,17 @@
   .news{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
   .nrow{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:13px 16px;border-top:1px solid var(--line);align-items:baseline;}
   .nrow:first-child{border-top:0;}
-  .nrow .nd{font-family:var(--mono);font-size:11px;color:var(--faint);}
+  .nrow .nd{font-family:var(--mono);font-size:12px;color:var(--faint);}
   .nrow a{font-size:15px;font-weight:500;color:var(--ink);text-decoration:none;}
   .nrow a:hover{text-decoration:underline;color:var(--vhot);}
-  .nrow .no{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:2px;}
+  .nrow .no{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:2px;}
 
   .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 28px;border-top:3px solid var(--ink);padding-top:18px;}
   .rule h3{font-family:var(--cond);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px;color:var(--ink);}
   .rule p{margin:0;font-size:13px;color:var(--muted);line-height:1.65;}
-  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-family:var(--mono);font-size:11px;color:var(--faint);display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-family:var(--mono);font-size:12px;color:var(--faint);display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;}
   .ft-lang{display:none;}
-  .ft-lang button{font-family:var(--mono);font-size:11px;background:none;border:0;padding:0;color:var(--faint);cursor:pointer;text-decoration:underline;}
+  .ft-lang button{font-family:var(--mono);font-size:12px;background:none;border:0;padding:0;color:var(--faint);cursor:pointer;text-decoration:underline;}
   .ft-lang button[aria-pressed="true"]{color:var(--ink);text-decoration:none;font-weight:500;}
   @media (max-width:600px){ .ft-lang{display:inline;} }
   @media (max-width:640px){
@@ -237,14 +237,14 @@
     .ncard .hd{gap:5px;flex-wrap:wrap;}
     .ncard .nm{font-size:12.5px;letter-spacing:.03em;}
     .ncard .v{font-size:16px;}
-    .ncard .meta,.ncard .cities{font-size:10px;}
-    .ncard .chip{width:13px;height:13px;font-size:10px;}
+    .ncard .meta,.ncard .cities{font-size:12px;}
+    .ncard .chip{width:13px;height:13px;font-size:12px;}
   }
   @media (max-width:600px){
     .tabrow{gap:0;}
     .tabrow .units{display:none;}
     .tabs{overflow-x:visible;gap:3px;}
-    .tab{flex:1;min-width:0;padding:9px 1px;font-size:11.5px;letter-spacing:0;text-align:center;border-width:1px;border-radius:6px 6px 0 0;}
+    .tab{flex:1;min-width:0;padding:9px 1px;font-size:12px;letter-spacing:0;text-align:center;border-width:1px;border-radius:6px 6px 0 0;}
   }
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;}
   .shbtn{font-family:var(--cond);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);cursor:pointer;line-height:1;}
@@ -254,6 +254,26 @@
   .pressrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
   .presslink{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line2);}
   .presslink:hover{color:var(--ink);}
+  .final{border:2px solid var(--ink);background:var(--surface);padding:16px 18px;margin:22px 0 6px;}
+  .final .fk{font-family:var(--cond);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--vhot);margin:0 0 6px;}
+  .final .fh{text-transform:none;letter-spacing:0;font-family:var(--disp);font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0 0 8px;}
+  .final .fs{color:var(--muted);margin:0 0 12px;font-size:15px;}
+  .final .fnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0;padding:0;list-style:none;}
+  .final .fnums li{border-top:1px solid var(--line2);padding-top:8px;}
+  .final .fnums b{display:block;font-family:var(--disp);font-size:22px;line-height:1.2;}
+  .final .fnums span{font-size:13px;color:var(--muted);}
+  .final .fmeta{font-family:var(--mono);font-size:12px;color:var(--faint);margin:12px 0 0;}
+  .final .fmeta a{color:var(--muted);}
+  .hot10{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface);}
+  .hot10 th,.hot10 td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .hot10 th{font-family:var(--cond);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--muted);}
+  .hot10 td.num,.hot10 th.num{text-align:right;font-family:var(--mono);white-space:nowrap;}
+  .hot10wrap{overflow-x:auto;border:1px solid var(--line);}
+  .fixtoggle{margin-top:12px;font-family:var(--cond);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;background:none;border:1px solid var(--ink);padding:6px 12px;cursor:pointer;color:var(--ink);}
+  .credit{display:block;width:100%;margin-top:8px;}
+  .credit a{color:var(--ink);}
+  .csvbtn{font:inherit;background:none;border:1px solid var(--line2);padding:2px 8px;cursor:pointer;color:var(--ink);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 </head>
 <body>
@@ -266,11 +286,11 @@
   </header>
 
   <div class="tabrow">
-    <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+    <nav class="tabs" role="tablist" aria-label="Dashboard sections" id="tablist">
     <button class="tab" role="tab" id="tab-host" aria-controls="pane-host" aria-selected="true" onclick="setTab('host')" data-i18n="tab_host">Heat Table</button>
-    <button class="tab" role="tab" id="tab-world" aria-controls="pane-world" aria-selected="false" onclick="setTab('world')" data-i18n="tab_world">World Table</button>
-    <button class="tab" role="tab" id="tab-news" aria-controls="pane-news" aria-selected="false" onclick="setTab('news')" data-i18n="tab_news">Newsfeed</button>
-    <button class="tab" role="tab" id="tab-about" aria-controls="pane-about" aria-selected="false" onclick="setTab('about')" data-i18n="tab_about">About</button>
+    <button class="tab" role="tab" id="tab-world" aria-controls="pane-world" aria-selected="false" tabindex="-1" onclick="setTab('world')" data-i18n="tab_world">World Table</button>
+    <button class="tab" role="tab" id="tab-news" aria-controls="pane-news" aria-selected="false" tabindex="-1" onclick="setTab('news')" data-i18n="tab_news">Reading list</button>
+    <button class="tab" role="tab" id="tab-about" aria-controls="pane-about" aria-selected="false" tabindex="-1" onclick="setTab('about')" data-i18n="tab_about">About</button>
   </nav>
     <span class="units" role="group" aria-label="Language / Idioma">
       <button id="lEN" aria-pressed="true" onclick="setLang('en')">EN</button><button id="lES" aria-pressed="false" onclick="setLang('es')">ES</button>
@@ -279,13 +299,15 @@
 
   <div class="pane" role="tabpanel" id="pane-host" aria-labelledby="tab-host">
 
+  <section class="final" id="final" aria-labelledby="h-final"></section>
+
   <div class="dashgrid">
   <div class="dash-side">
 
   <div class="record" id="record" hidden></div>
 
   <section aria-labelledby="h-table">
-    <div class="shead"><h2 id="h-table" data-i18n="table_h">The table</h2><span class="note" data-i18n="table_note">avg anomaly per match · played matches only</span></div>
+    <div class="shead"><h2 id="h-table" data-i18n="table_h">The table</h2><span class="note" data-i18n="table_note">avg anomaly per match · all scored matches</span></div>
     <div class="ncards" id="ncards" role="list" aria-label="Standings of host nations ranked by average gameday temperature anomaly per match"></div>
     <div class="tfoot" id="tfoot"></div>
   </section>
@@ -306,7 +328,7 @@
       <div class="legend" id="legend"></div>
       <div class="citycard" id="citycard"></div>
     </div>
-    <p class="cap" data-i18n="map_cap">City heat, not pitch conditions — several venues are roofed and climate-controlled. Solid dots are played matches; rings are forecasts.</p>
+    <p class="cap" data-i18n="map_cap">City heat, not pitch conditions — several venues are roofed and climate-controlled.</p>
   </section>
   </div>
 
@@ -321,9 +343,16 @@
   </div>
 
   <div class="dash-fix">
+  <section aria-labelledby="h-hot">
+    <div class="shead"><h2 id="h-hot" data-i18n="hot_h">The 10 hottest matches</h2><span class="note" data-i18n="hot_note">by anomaly · feels-like adds humidity and wind</span></div>
+    <div class="hot10wrap" id="hot10"></div>
+    <p class="cap" data-i18n="hot_cap">High is the ERA5 daily maximum air temperature. Feels like is Open-Meteo's daily maximum apparent temperature from the same data, which adds humidity and wind. It is not part of the score.</p>
+  </section>
+
   <section aria-labelledby="h-fix">
-    <div class="shead"><h2 id="h-fix" data-i18n="fx_h">Fixtures &amp; results</h2><span class="note" data-i18n="fx_note">forecasts firm up ~16 days out</span></div>
+    <div class="shead"><h2 id="h-fix" data-i18n="fx_h">Fixtures &amp; results</h2><span class="note" data-i18n="fx_note">knockout stage first · all 104 below</span></div>
     <div class="strip" id="strip"></div>
+    <button class="fixtoggle" id="fixtoggle" onclick="toggleFix()" aria-expanded="false"></button>
   </section>
   </div>
 
@@ -344,7 +373,7 @@
         </span>
       </div>
       <div id="wstrip"></div>
-      <div class="legend"><span><span class="sw" style="background:var(--vhot)"></span>capital above its own normal</span><span><span class="sw" style="background:var(--cold)"></span>below</span><span><span class="sw ring"></span><span data-i18n="lg_fc">forecast only</span></span></div>
+      <div class="legend"><span><span class="sw" style="background:var(--vhot)"></span><span data-i18n="w_lg_above">capital above its own normal</span></span><span><span class="sw" style="background:var(--cold)"></span><span data-i18n="w_lg_below">below</span></span></div>
     </div>
     <div class="wtable" id="wtable"></div>
   </section>
@@ -354,8 +383,8 @@
   <div class="pane" role="tabpanel" id="pane-news" aria-labelledby="tab-news" hidden>
 
   <section aria-labelledby="h-news">
-    <div class="shead"><h2 id="h-news" data-i18n="news_h">Newsfeed</h2><span class="note" data-i18n="news_note">curated at build · links open the original article</span></div>
-    <p class="kicker" data-i18n="news_kicker">Reporting and research on heat, climate and this World Cup. The list is baked into the file — regenerating the file refreshes it.</p>
+    <div class="shead"><h2 id="h-news" data-i18n="news_h">Reading list</h2><span class="note" data-i18n="news_note">curated by hand · links open the original article</span></div>
+    <p class="kicker" data-i18n="news_kicker">Reporting and research on heat, climate and this World Cup, collected by hand during the tournament.</p>
     <div class="news" id="news"></div>
   </section>
 
@@ -363,24 +392,26 @@
 
   <div class="pane" role="tabpanel" id="pane-about" aria-labelledby="tab-about" hidden>
 
-  <section aria-labelledby="h-pre">
-    <div class="shead"><h2 id="h-pre" data-i18n="pre_h">Pre-season form</h2><span class="note" id="prenote" data-i18n="pre_note">illustrative — to be computed from ERA5</span></div>
-    <p class="kicker" data-i18n="pre_kicker">The warming is already on the books before a ball is kicked: each nation's host cities now run this much hotter, on average, than they did in 1961–1990. The tournament only decides the weather on top.</p>
-    <div class="pre" id="preseason"></div>
+  <section aria-labelledby="h-rules">
+    <div class="shead"><h2 id="h-rules" data-i18n="rb_h">How it's scored</h2></div>
+    <div class="rules">
+      <div class="rule"><h3 data-i18n="rb1t">The baseline</h3><p data-i18n="rb1p">Anomalies are measured against a fixed 1961–1990 average for each city and date (±7-day window). Comparing to an old normal means the warming since then sits on top of the daily weather — that is the climate signal.</p></div>
+      <div class="rule"><h3 data-i18n="rb2t">Weather vs climate</h3><p data-i18n="rb2p">One hot match is weather. The average across a nation's matches carries a warming bias of roughly a degree or more — but a single tournament is still climate plus luck. The expected value is climate; any one season is noisy.</p></div>
+      <div class="rule"><h3 data-i18n="rb3t">One-source rule</h3><p data-i18n="rb3p">Final anomalies are recorded from the same data product as the baseline (ERA5 archive), never from a different forecast model — mixing sources would add a false offset, worst in high-altitude cities like Mexico City.</p></div>
+      <div class="rule"><h3 data-i18n="rb4t">City growth</h3><p data-i18n="rb4p">Cities have grown since 1961–1990, and some local warming is urbanisation, not global climate change. The coarse reanalysis grid blunts this urban-heat-island effect, but it does not erase it.</p></div>
+      <div class="rule"><h3 data-i18n="rb5t">What we don't claim</h3><p data-i18n="rb5p">No single hot match day proves climate change, and the winner here "ran hottest above its own past this tournament" — not "most affected by climate change." That title belongs to the pre-season form.</p></div>
+      <div class="rule"><h3 data-i18n="rb6t">The world table</h3><p data-i18n="rb6p">Each nation is sampled only at its capital, only on its matchdays — three to eight days. A sample that small makes any single nation's rank mostly weather; the climate tell is the count of capitals above the line, where no warming would leave roughly half below.</p></div>
+      <div class="rule"><h3 data-i18n="rb7t">Capitals &amp; seasons</h3><p data-i18n="rb7p">Official capitals throughout — London, Edinburgh and Cardiff for the UK nations, Canberra not Sydney, Brasília not Rio. Every capital is compared only with its own past, so a Southern Hemisphere winter competes on equal terms with a Northern summer.</p></div>
+      <div class="rule"><h3 data-i18n="rb8t">Sources</h3><p data-i18n="rb8p">Gameday highs and feels-like temperatures: ERA5 reanalysis (ECMWF / Copernicus) via the Open-Meteo historical weather API, saved once in results.json (CC BY 4.0). Historical normals: the same ERA5 archive, in baselines.json. Schedule and knockout teams: FIFA's published 2026 calendar and results.</p></div>
+      <div class="rule"><h3 data-i18n="rb9t">Limits</h3><p data-i18n="rb9p">This is city heat, not pitch heat: one reading per city from a grid about 25–30 km wide, so a stadium can run hotter or cooler. Several venues are roofed or climate-controlled. The score uses air temperature only, so humid heat and dry heat at the same reading count the same.</p></div>
+      <div class="rule"><h3 data-i18n="rb10t">Feels like</h3><p data-i18n="rb10p">The table of the 10 hottest matches adds Open-Meteo's apparent temperature, which folds in humidity and wind. It is there for context and is not part of the score. It is not a wet-bulb globe temperature (WBGT), the usual measure of heat stress in sport.</p></div>
+    </div>
   </section>
 
-  <section aria-labelledby="h-rules">
-    <div class="shead"><h2 id="h-rules" data-i18n="rb_h">The rulebook</h2></div>
-    <div class="rules">
-      <div class="rule"><h3 data-i18n="rb1t"></h3><p data-i18n="rb1p"></p></div>
-      <div class="rule"><h3 data-i18n="rb2t"></h3><p data-i18n="rb2p"></p></div>
-      <div class="rule"><h3 data-i18n="rb3t"></h3><p data-i18n="rb3p"></p></div>
-      <div class="rule"><h3 data-i18n="rb4t"></h3><p data-i18n="rb4p"></p></div>
-      <div class="rule"><h3 data-i18n="rb5t"></h3><p data-i18n="rb5p"></p></div>
-      <div class="rule"><h3 data-i18n="rb6t"></h3><p data-i18n="rb6p"></p></div>
-      <div class="rule"><h3 data-i18n="rb7t"></h3><p data-i18n="rb7p"></p></div>
-      <div class="rule"><h3 data-i18n="rb8t"></h3><p data-i18n="rb8p"></p></div>
-    </div>
+  <section aria-labelledby="h-pre">
+    <div class="shead"><h2 id="h-pre" data-i18n="pre_h">Pre-season form</h2><span class="note" id="prenote" data-i18n="pre_note">needs baselines.json</span></div>
+    <p class="kicker" data-i18n="pre_kicker">The warming is already on the books before a ball is kicked: each nation's host cities now run this much hotter, on average, than they did in 1961–1990. The tournament only decides the weather on top.</p>
+    <div class="pre" id="preseason"></div>
   </section>
 
   <section aria-labelledby="h-press">
@@ -389,7 +420,7 @@
       <p id="press-text" class="presstext"></p>
       <div class="pressrow">
         <button class="shbtn" onclick="copyPress(this)" data-i18n="press_copy">Copy for your post</button>
-        <a class="presslink" href="https://copacaliente.kiosco.us/">copacaliente.kiosco.us</a>
+        <a class="presslink" href="https://octavio-iz.github.io/Copa-Caliente/">octavio-iz.github.io/Copa-Caliente</a>
       </div>
     </div>
   </section>
@@ -400,6 +431,7 @@
     <span data-i18n="ft_data">Weather data: Open-Meteo (ERA5) · CC BY 4.0</span>
     <span data-i18n="ft_file">Single file + CDN assets (D3, Google Fonts)</span>
     <span id="updated"></span>
+    <span class="credit"><span data-i18n="ft_credit">Made by Octavio Izaurralde</span> · <a href="https://github.com/octavio-iz/Copa-Caliente" data-i18n="ft_repo">Code and data on GitHub</a> · <button class="csvbtn" onclick="downloadCSV()" data-i18n="ft_csv">Download the match table (CSV)</button></span>
     <span class="ft-lang" role="group" aria-label="Language / Idioma"><button id="ftEN" aria-pressed="true" onclick="setLang('en')">English</button> · <button id="ftES" aria-pressed="false" onclick="setLang('es')">Español</button></span>
   </footer>
 </main>
@@ -407,10 +439,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
-const HORIZON_DAYS = 16;
-const LIVE_UTC_HOUR = 17;
-const inPlayWindow = () => new Date().getUTCHours() >= LIVE_UTC_HOUR;
 const KICKOFF = new Date('2026-06-11T12:00:00Z');
+const FINAL_DATE = '2026-07-19';
+const REPO_URL = 'https://github.com/octavio-iz/Copa-Caliente';
+const ARCHIVE_API = 'https://archive-api.open-meteo.com/v1/archive';
 const NATION = { USA:'USA', MEX:'Mexico', CAN:'Canada' };
 const PRESEASON = { USA:1.1, MEX:1.3, CAN:1.4 };
 // "Since the last Cup here": Jun–Jul host-city warming vs the decade ending in the last hosting year.
@@ -489,8 +521,11 @@ async function loadBaselines(){
   try{ const r = await fetch('baselines.json',{cache:'no-store'}); if(r.ok) BASE = await r.json(); }catch(e){}
   renderAll();
 }
-// ---- Live weather wiring (Open-Meteo, no key). Temps in °C. ----
-let CITYTEMPS = {}, CAPTEMPS = {}, TEAM_SAMPLES = {}, weatherLive = false;
+// ---- Final results ----
+// results.json is built once by scripts/build_results.py from the Open-Meteo ERA5 archive,
+// the same reanalysis as the 1961–1990 normals in baselines.json. If results.json is missing,
+// the page asks the same archive itself, so it never shows an empty table.
+let CAPTEMPS = {}, TEAM_SAMPLES = {}, RESULTS = null, dataSource = 'loading';
 function buildTeamSamples(){
   TEAM_SAMPLES = {};
   Object.keys(TEAMS).forEach(k=>TEAM_SAMPLES[k]=[]);
@@ -501,44 +536,70 @@ function buildTeamSamples(){
     }
   });});
 }
-async function fetchWeather(){
-  const url = (lats,lons)=>`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}`+
-    `&daily=temperature_2m_max&timezone=auto&past_days=92&forecast_days=16`;
-  try{
-    const ck = Object.keys(CITIES);
-    const hostR = await fetch(url(ck.map(k=>CITIES[k].lat).join(','), ck.map(k=>CITIES[k].lon).join(','))).then(r=>r.json());
-    (Array.isArray(hostR)?hostR:[hostR]).forEach((res,i)=>{
-      const map={}; res.daily.time.forEach((d,j)=>map[d]=res.daily.temperature_2m_max[j]);
-      CITYTEMPS[ck[i]]=map;
-    });
-    MATCHES.forEach(m=>{
-      const t = CITYTEMPS[m.city] ? CITYTEMPS[m.city][m.date] : undefined;
-      m.gameday = (t==null)?null:Math.round(t*10)/10;
-    });
-    const tk = Object.keys(TEAMS);
-    const capR = await fetch(url(tk.map(k=>TEAMS[k].lat).join(','), tk.map(k=>TEAMS[k].lon).join(','))).then(r=>r.json());
-    (Array.isArray(capR)?capR:[capR]).forEach((res,i)=>{
-      const map={}; res.daily.time.forEach((d,j)=>map[d]=res.daily.temperature_2m_max[j]);
-      CAPTEMPS[tk[i]]=map;
-    });
-    buildTeamSamples();
-    weatherLive = true;
-  }catch(e){ weatherLive = false; }
+function applyResults(res){
+  RESULTS = res;
+  MATCHES.forEach(m=>{
+    const r = res.matches ? res.matches[String(m.id)] : null;
+    m.gameday = (r && r.tmax!=null) ? r.tmax : null;
+    m.feels = (r && r.feels_max!=null) ? r.feels_max : null;
+  });
+  CAPTEMPS = res.capitals || {};
+  buildTeamSamples();
+}
+async function fetchArchive(points, daily){
+  const q = new URLSearchParams({ latitude:points.map(p=>p[0]).join(','), longitude:points.map(p=>p[1]).join(','),
+    start_date:'2026-06-11', end_date:FINAL_DATE, daily, timezone:'auto', models:'era5' });
+  const r = await fetch(ARCHIVE_API+'?'+q);
+  if(!r.ok) throw new Error('archive '+r.status);
+  const j = await r.json();
+  return (Array.isArray(j)?j:[j]).map(loc=>{
+    const out={}; loc.daily.time.forEach((t,i)=>{ out[t]={}; daily.split(',').forEach(v=>out[t][v]=loc.daily[v][i]); }); return out; });
+}
+async function buildResultsInBrowser(){
+  const ck = Object.keys(CITIES), tk = Object.keys(TEAMS);
+  const cityDays = await fetchArchive(ck.map(k=>[CITIES[k].lat,CITIES[k].lon]), 'temperature_2m_max,apparent_temperature_max');
+  const capDays = [];
+  for(let i=0;i<tk.length;i+=16){
+    const chunk = tk.slice(i,i+16);
+    capDays.push(...await fetchArchive(chunk.map(k=>[TEAMS[k].lat,TEAMS[k].lon]), 'temperature_2m_max'));
+  }
+  const rnd = x => x==null ? null : Math.round(x*10)/10;
+  const matches = {}, capitals = {};
+  MATCHES.forEach(m=>{ const d = cityDays[ck.indexOf(m.city)][m.date]||{};
+    matches[String(m.id)] = {date:m.date, city:m.city, tmax:rnd(d.temperature_2m_max), feels_max:rnd(d.apparent_temperature_max)}; });
+  tk.forEach((code,i)=>{ capitals[code] = {};
+    MATCHES.filter(m=>(m.tc||[]).includes(code)).forEach(m=>{ const d = capDays[i][m.date]||{}; capitals[code][m.date] = rnd(d.temperature_2m_max); }); });
+  return { meta:{ generated:new Date().toISOString(), generated_in:'browser', source:'Open-Meteo historical weather API, ERA5 reanalysis (ECMWF / Copernicus), CC BY 4.0', endpoint:ARCHIVE_API, model:'era5', period:['2026-06-11',FINAL_DATE] }, matches, capitals };
+}
+async function loadResults(){
+  try{ const r = await fetch('results.json',{cache:'no-store'}); if(r.ok){ applyResults(await r.json()); dataSource='file'; } }catch(e){}
+  if(dataSource!=='file'){
+    try{ applyResults(await buildResultsInBrowser()); dataSource='browser'; }catch(e){ dataSource='none'; }
+  }
   renderAll();
 }
-
-function statusOfDate(dateStr){
-  const diff = dayDiff(new Date(dateStr+'T12:00:00Z'), state.today);
-  if(diff<0) return 'final';
-  if(diff===0) return inPlayWindow() ? 'live' : 'forecast';
-  if(diff<=HORIZON_DAYS) return 'forecast'; return 'scheduled';
+function downloadBlob(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text],{type}));
+  a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
+function downloadResults(){ if(RESULTS) downloadBlob('results.json', JSON.stringify(RESULTS,null,1), 'application/json'); }
+function downloadCSV(){
+  const q = v => { const t = v==null ? '' : String(v); return /[",\n]/.test(t) ? '"'+t.replace(/"/g,'""')+'"' : t; };
+  const head = ['match','date','stage','home','away','city','venue','host_nation','gameday_high_c','normal_1961_1990_c','anomaly_c','feels_like_max_c'];
+  const rows = [...MATCHES].sort((a,b)=>a.id-b.id).map(m=>{
+    const norm = (BASE && BASE.cities[m.city] && BASE.cities[m.city][m.date]!=null) ? BASE.cities[m.city][m.date] : null;
+    const rd = roundOf(m);
+    return [m.id, m.date, rd ? I18N.en['rd_'+rd] : 'Group stage', m.tc?TEAMS[m.tc[0]].name:'', m.tc?TEAMS[m.tc[1]].name:'',
+      CITIES[m.city].name, CITIES[m.city].venue, NATION[CITIES[m.city].country], m.gameday, norm, (m.gameday!=null&&norm!=null)?r1(m.gameday-norm):null, m.feels];
+  });
+  downloadBlob('copa-caliente-matches.csv', [head,...rows].map(r=>r.map(q).join(',')).join('\n')+'\n', 'text/csv');
+}
+
+function statusOfDate(){ return 'final'; }
 function teamStats(code){
-  const ss = (TEAM_SAMPLES[code]||[]).filter(s=>s.temp!=null).map(s=>({date:s.date, st:statusOfDate(s.date), a:r1(s.temp - capBaseFor(code,s.date))}));
-  const fin = ss.filter(s=>s.st==='final'||s.st==='live');
-  const fc  = ss.filter(s=>s.st==='forecast');
-  if(fin.length) return {mode:'final', a:r1(fin.reduce((x,s)=>x+s.a,0)/fin.length), n:fin.length};
-  if(fc.length)  return {mode:'forecast', a:r1(fc.reduce((x,s)=>x+s.a,0)/fc.length), n:fc.length};
+  const ss = (TEAM_SAMPLES[code]||[]).filter(s=>s.temp!=null).map(s=>({date:s.date, a:r1(s.temp - capBaseFor(code,s.date))}));
+  if(ss.length) return {mode:'final', a:r1(ss.reduce((x,s)=>x+s.a,0)/ss.length), n:ss.length};
   return {mode:'none', a:null, n:0};
 }
 function capAnomOn(code,date){
@@ -572,13 +633,24 @@ function renderNews(){
       <div><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>
       <div class="no">${esc(n.outlet)}</div></div></div>`).join('');
 }
-function setTab(t){
+const TABS = ['host','world','news','about'];
+function setTab(t, focus){
   state.tab = t;
-  ['host','world','news','about'].forEach(k=>{
+  TABS.forEach(k=>{
     document.getElementById('pane-'+k).hidden = (k!==t);
-    document.getElementById('tab-'+k).setAttribute('aria-selected', k===t);
+    const b = document.getElementById('tab-'+k);
+    b.setAttribute('aria-selected', k===t);
+    b.tabIndex = (k===t) ? 0 : -1;
   });
+  if(focus) document.getElementById('tab-'+t).focus();
 }
+document.getElementById('tablist').addEventListener('keydown', e=>{
+  const i = TABS.indexOf(state.tab); let j = null;
+  if(e.key==='ArrowRight') j = (i+1)%TABS.length;
+  else if(e.key==='ArrowLeft') j = (i+TABS.length-1)%TABS.length;
+  else if(e.key==='Home') j = 0; else if(e.key==='End') j = TABS.length-1;
+  if(j!=null){ e.preventDefault(); setTab(TABS[j], true); }
+});
 
 const CITIES = {
   nyc:{name:'New York/NJ', venue:'MetLife Stadium', country:'USA', lat:40.81, lon:-74.07, baseline:27, mtot:8},
@@ -599,7 +671,7 @@ const CITIES = {
   van:{name:'Vancouver', venue:'BC Place', country:'CAN', lat:49.28, lon:-123.11, baseline:20, mtot:7}
 };
 
-// Verified 2026 schedule — 104 matches (local dates). Knockout team slots fill in as the bracket resolves.
+// 2026 schedule — 104 matches (local dates). Knockout teams from FIFA's knockout-stage results page (read Dec 22, 2026).
 const MATCHES = [
   {id:1, date:'2026-06-11', city:'mex', teams:'Mexico v South Africa', tc:['MEX','RSA'], gameday:null},
   {id:2, date:'2026-06-11', city:'gdl', teams:'South Korea v Czechia', tc:['KOR','CZE'], gameday:null},
@@ -673,38 +745,38 @@ const MATCHES = [
   {id:70, date:'2026-06-27', city:'dal', teams:'Jordan v Argentina', tc:['JOR','ARG'], gameday:null},
   {id:71, date:'2026-06-27', city:'mia', teams:'Colombia v Portugal', tc:['COL','POR'], gameday:null},
   {id:72, date:'2026-06-27', city:'atl', teams:'DR Congo v Uzbekistan', tc:['COD','UZB'], gameday:null},
-  {id:73, date:'2026-06-28', city:'lax', tc:['RSA','CAN'], teams:'Round of 32 — 2A v 2B', gameday:null},
-  {id:74, date:'2026-06-29', city:'bos', tc:['GER','PAR'], teams:'Round of 32 — 1E v 3rd place', gameday:null},
-  {id:75, date:'2026-06-29', city:'mty', tc:['NED','MAR'], teams:'Round of 32 — 1F v 2C', gameday:null},
-  {id:76, date:'2026-06-29', city:'hou', tc:['BRA','JPN'], teams:'Round of 32 — 1C v 2F', gameday:null},
-  {id:77, date:'2026-06-30', city:'nyc', tc:['FRA','SWE'], teams:'Round of 32 — 1I v 3rd place', gameday:null},
-  {id:78, date:'2026-06-30', city:'dal', tc:['CIV','NOR'], teams:'Round of 32 — 2E v 2I', gameday:null},
-  {id:79, date:'2026-06-30', city:'mex', tc:['MEX','ECU'], teams:'Round of 32 — 1A v 3rd place', gameday:null},
-  {id:80, date:'2026-07-01', city:'atl', tc:['ENG','COD'], teams:'Round of 32 — 1L v 3rd place', gameday:null},
-  {id:81, date:'2026-07-01', city:'sfo', tc:['USA','BIH'], teams:'Round of 32 — 1D v 3rd place', gameday:null},
-  {id:82, date:'2026-07-01', city:'sea', tc:['BEL','SEN'], teams:'Round of 32 — 1G v 3rd place', gameday:null},
-  {id:83, date:'2026-07-02', city:'tor', tc:['POR','CRO'], teams:'Round of 32 — 2K v 2L', gameday:null},
-  {id:84, date:'2026-07-02', city:'lax', tc:['ESP','AUT'], teams:'Round of 32 — 1H v 2J', gameday:null},
-  {id:85, date:'2026-07-02', city:'van', tc:['SUI','ALG'], teams:'Round of 32 — 1B v 3rd place', gameday:null},
-  {id:86, date:'2026-07-03', city:'mia', tc:['ARG','CPV'], teams:'Round of 32 — 1J v 2H', gameday:null},
-  {id:87, date:'2026-07-03', city:'kc', tc:['COL','GHA'], teams:'Round of 32 — 1K v 3rd place', gameday:null},
-  {id:88, date:'2026-07-03', city:'dal', tc:['AUS','EGY'], teams:'Round of 32 — 2D v 2G', gameday:null},
-  {id:89, date:'2026-07-04', city:'phi', teams:'Round of 16 — W74 v W77', gameday:null},
-  {id:90, date:'2026-07-04', city:'hou', teams:'Round of 16 — W73 v W75', gameday:null},
-  {id:91, date:'2026-07-05', city:'nyc', teams:'Round of 16 — W76 v W78', gameday:null},
-  {id:92, date:'2026-07-05', city:'mex', teams:'Round of 16 — W79 v W80', gameday:null},
-  {id:93, date:'2026-07-06', city:'dal', teams:'Round of 16 — W83 v W84', gameday:null},
-  {id:94, date:'2026-07-06', city:'sea', teams:'Round of 16 — W81 v W82', gameday:null},
-  {id:95, date:'2026-07-07', city:'atl', teams:'Round of 16 — W86 v W88', gameday:null},
-  {id:96, date:'2026-07-07', city:'van', teams:'Round of 16 — W85 v W87', gameday:null},
-  {id:97, date:'2026-07-09', city:'bos', teams:'Quarter-final — W89 v W90', gameday:null},
-  {id:98, date:'2026-07-10', city:'lax', teams:'Quarter-final — W93 v W94', gameday:null},
-  {id:99, date:'2026-07-11', city:'mia', teams:'Quarter-final — W91 v W92', gameday:null},
-  {id:100, date:'2026-07-11', city:'kc', teams:'Quarter-final — W95 v W96', gameday:null},
-  {id:101, date:'2026-07-14', city:'dal', teams:'Semi-final — W97 v W98', gameday:null},
-  {id:102, date:'2026-07-15', city:'atl', teams:'Semi-final — W99 v W100', gameday:null},
-  {id:103, date:'2026-07-18', city:'mia', teams:'Third-place match', gameday:null},
-  {id:104, date:'2026-07-19', city:'nyc', teams:'Final', gameday:null}
+  {id:73, date:'2026-06-28', city:'lax', tc:['RSA','CAN'], teams:"Round of 32 — South Africa v Canada", gameday:null},
+  {id:74, date:'2026-06-29', city:'bos', tc:['GER','PAR'], teams:"Round of 32 — Germany v Paraguay", gameday:null},
+  {id:75, date:'2026-06-29', city:'mty', tc:['NED','MAR'], teams:"Round of 32 — Netherlands v Morocco", gameday:null},
+  {id:76, date:'2026-06-29', city:'hou', tc:['BRA','JPN'], teams:"Round of 32 — Brazil v Japan", gameday:null},
+  {id:77, date:'2026-06-30', city:'nyc', tc:['FRA','SWE'], teams:"Round of 32 — France v Sweden", gameday:null},
+  {id:78, date:'2026-06-30', city:'dal', tc:['CIV','NOR'], teams:"Round of 32 — Côte d'Ivoire v Norway", gameday:null},
+  {id:79, date:'2026-06-30', city:'mex', tc:['MEX','ECU'], teams:"Round of 32 — Mexico v Ecuador", gameday:null},
+  {id:80, date:'2026-07-01', city:'atl', tc:['ENG','COD'], teams:"Round of 32 — England v DR Congo", gameday:null},
+  {id:81, date:'2026-07-01', city:'sfo', tc:['USA','BIH'], teams:"Round of 32 — USA v Bosnia and Herzegovina", gameday:null},
+  {id:82, date:'2026-07-01', city:'sea', tc:['BEL','SEN'], teams:"Round of 32 — Belgium v Senegal", gameday:null},
+  {id:83, date:'2026-07-02', city:'tor', tc:['POR','CRO'], teams:"Round of 32 — Portugal v Croatia", gameday:null},
+  {id:84, date:'2026-07-02', city:'lax', tc:['ESP','AUT'], teams:"Round of 32 — Spain v Austria", gameday:null},
+  {id:85, date:'2026-07-02', city:'van', tc:['SUI','ALG'], teams:"Round of 32 — Switzerland v Algeria", gameday:null},
+  {id:86, date:'2026-07-03', city:'mia', tc:['ARG','CPV'], teams:"Round of 32 — Argentina v Cape Verde", gameday:null},
+  {id:87, date:'2026-07-03', city:'kc', tc:['COL','GHA'], teams:"Round of 32 — Colombia v Ghana", gameday:null},
+  {id:88, date:'2026-07-03', city:'dal', tc:['AUS','EGY'], teams:"Round of 32 — Australia v Egypt", gameday:null},
+  {id:89, date:'2026-07-04', city:'phi', tc:['PAR','FRA'], teams:"Round of 16 — Paraguay v France", gameday:null},
+  {id:90, date:'2026-07-04', city:'hou', tc:['CAN','MAR'], teams:"Round of 16 — Canada v Morocco", gameday:null},
+  {id:91, date:'2026-07-05', city:'nyc', tc:['BRA','NOR'], teams:"Round of 16 — Brazil v Norway", gameday:null},
+  {id:92, date:'2026-07-05', city:'mex', tc:['MEX','ENG'], teams:"Round of 16 — Mexico v England", gameday:null},
+  {id:93, date:'2026-07-06', city:'dal', tc:['POR','ESP'], teams:"Round of 16 — Portugal v Spain", gameday:null},
+  {id:94, date:'2026-07-06', city:'sea', tc:['USA','BEL'], teams:"Round of 16 — USA v Belgium", gameday:null},
+  {id:95, date:'2026-07-07', city:'atl', tc:['ARG','EGY'], teams:"Round of 16 — Argentina v Egypt", gameday:null},
+  {id:96, date:'2026-07-07', city:'van', tc:['SUI','COL'], teams:"Round of 16 — Switzerland v Colombia", gameday:null},
+  {id:97, date:'2026-07-09', city:'bos', tc:['FRA','MAR'], teams:"Quarter-final — France v Morocco", gameday:null},
+  {id:98, date:'2026-07-10', city:'lax', tc:['ESP','BEL'], teams:"Quarter-final — Spain v Belgium", gameday:null},
+  {id:99, date:'2026-07-11', city:'mia', tc:['NOR','ENG'], teams:"Quarter-final — Norway v England", gameday:null},
+  {id:100, date:'2026-07-11', city:'kc', tc:['ARG','SUI'], teams:"Quarter-final — Argentina v Switzerland", gameday:null},
+  {id:101, date:'2026-07-14', city:'dal', tc:['FRA','ESP'], teams:"Semi-final — France v Spain", gameday:null},
+  {id:102, date:'2026-07-15', city:'atl', tc:['ENG','ARG'], teams:"Semi-final — England v Argentina", gameday:null},
+  {id:103, date:'2026-07-18', city:'mia', tc:['FRA','ENG'], teams:"Third-place match — France v England", gameday:null},
+  {id:104, date:'2026-07-19', city:'nyc', tc:['ESP','ARG'], teams:"Final — Spain v Argentina", gameday:null}
 ];
 
 let state = { today:new Date(), unit:'C', selectedCity:null, worldOpen:false, worldExp:null, tab:'host', lang:((navigator.language||'').toLowerCase().startsWith('es')?'es':'en') };
@@ -714,115 +786,228 @@ en:{
   brand:'The Copa Caliente',
   eyebrow:'FIFA World Cup 26 · Jun 11 – Jul 19 · 104 matches · 16 cities',
   standfirst:"Three host nations. A cup no one wants to win. Each match gets a temperature score, based on how much hotter the host city's game day high was than its 1961–1990 normal. Scores are averaged by match, so hosting more games gives no advantage.",
-  tab_host:'Heat Table', tab_world:'World Table', tab_news:'Newsfeed', tab_about:'About',
-  pre_h:'Pre-season form', pre_note:'illustrative — to be computed from ERA5',
+  tab_host:'Heat Table', tab_world:'World Table', tab_about:'About',
+  pre_h:'Pre-season form', 
   pre_kicker:"The warming is already on the books before a ball is kicked: each nation's host cities now run this much hotter, on average, than they did in 1961–1990. The tournament only decides the weather on top.",
   pre_meta:'host-city avg · 1991–2020 vs 1961–1990 · Jun–Jul',
   since_USA:"since USA '94", since_MEX:"since México '86", since_CAN:'first Cup on Canadian soil',
-  table_h:'The table', table_note:'avg anomaly per match · played matches only',
+  table_h:'The table', 
   th_pos:'Pos', th_nation:'Nation', th_p:'P', th_form:'Form', th_anom:'Anom',
   played:'played', cities:'cities', more_n:n=>`+${n} more`,
-  t_opens:'Pos by pre-season form until the first whistle — live table opens June 11.',
-  t_early:'† early season — the table settles after ~5 matches.',
-  t_star:'* forecast or in-progress value',
+  
   t_heat:'heat zone — leading is not a trophy', t_cool:'cool zone',
   rec_l:'The “Golden Heat” award',
-  rec_sub:'single highest gameday anomaly so far',
   sh_copied:'Copied ✓',
   press_h:'For writers & press', press_note:'highlight, copy, paste — or use the button', press_copy:'Copy for your post',
   wx_byday:'By matchday', wx_cap:'Capital:', wx_day:'matchday', wx_days:'matchdays', wx_fc:'* forecast', wx_none:'No matchdays sampled yet.',
   map_h:'The grounds', map_note:'tap a city for its fixtures',
-  lg_below:'below normal', lg_near:'near normal', lg_fc:'forecast only', lg_size:'dot size = matches hosted',
-  map_cap:'City heat, not pitch conditions — several venues are roofed and climate-controlled. Solid dots are played matches; rings are forecasts.',
-  fx_h:'Fixtures & results', fx_note:'forecasts firm up ~16 days out',
+  lg_below:'below normal', lg_near:'near normal', lg_size:'dot size = matches hosted',
+  fx_h:'Fixtures & results', 
   trend_h:'Tournament trend', trend_note:'daily average vs running average', trend_daily:'daily average', trend_run:'running average', trend_empty:'No matches played yet — the trend builds as games finish.',
-  st_final:'final', st_live:'live', st_forecast:'forecast', st_scheduled:'pending', capitals:'capitals',
+  st_final:'final', capitals:'capitals',
   w_h:'The world table', w_note:'all 48 nations, scored at home · capitals sampled on matchdays',
   w_kicker:"Same metric, taken global: each competing nation's capital, measured on the days that nation plays. Three to eight days each, so any single rank is mostly weather — the climate tell is the count below. With no warming, about half of all capitals would sit under their 1961–1990 normal.",
   w_count:(a,b)=>`<b>${a} of ${b}</b> capitals above their 1961–90 normal`,
-  w_fc:' (forecasts*)', w_opens:'Opens June 11',
-  w_none:'No capital readings yet — first matchday June 11.',
+  
   w_all:n=>`show all ${n}`, w_collapse:'collapse to top & bottom 5',
-  md_pre:n=>`Matchday <b>0</b> — kicks off in ${n} day${n===1?'':'s'}`,
-  md:(d,p)=>`Matchday <b>${d}</b> — ${p} of 104 played`,
+  
   cc_normal:'1961–90 normal', cc_close:'close',
-  rb_h:'The rulebook',
   rb1t:'The baseline', rb1p:'Anomalies are measured against a fixed 1961–1990 average for each city and date (±7-day window). Comparing to an old normal means the warming since then sits on top of the daily weather — that is the climate signal.',
   rb2t:'Weather vs climate', rb2p:"One hot match is weather. The average across a nation's matches carries a warming bias of roughly a degree or more — but a single tournament is still climate plus luck. The expected value is climate; any one season is noisy.",
   rb3t:'One-source rule', rb3p:'Final anomalies are recorded from the same data product as the baseline (ERA5 archive), never from a different forecast model — mixing sources would add a false offset, worst in high-altitude cities like Mexico City.',
   rb4t:'City growth', rb4p:'Cities have grown since 1961–1990, and some local warming is urbanisation, not global climate change. The coarse reanalysis grid blunts this urban-heat-island effect, but it does not erase it.',
-  rb5t:"What we don't claim", rb5p:'No single hot match day proves climate change, and the live leader is "running hottest above its own past this tournament" — not "most affected by climate change." That title belongs to the pre-season form.',
+  rb5t:"What we don't claim", 
   rb6t:'The world table', rb6p:'Each nation is sampled only at its capital, only on its matchdays — three to eight days. A sample that small makes any single nation\'s rank mostly weather; the climate tell is the count of capitals above the line, where no warming would leave roughly half below.',
   rb7t:'Capitals & seasons', rb7p:'Official capitals throughout — London, Edinburgh and Cardiff for the UK nations, Canberra not Sydney, Brasília not Rio. Every capital is compared only with its own past, so a Southern Hemisphere winter competes on equal terms with a Northern summer.',
-  rb8t:'Sources', rb8p:'Gameday temperatures and forecasts: Open-Meteo (open weather API, CC BY 4.0). Historical normals: ERA5 reanalysis (ECMWF) via the Open-Meteo archive. Match schedule: FIFA\'s published 2026 calendar. This site fetches fresh temperatures on every visit.',
-  news_h:'Newsfeed', news_note:'curated by hand · links open the original article',
-  news_kicker:'Reporting and research on heat, climate and this World Cup. The feed reads from news.json — update it with the news editor and redeploy to refresh.',
+  rb8t:'Sources', 
+  news_note:'curated by hand · links open the original article',
   ft_data:'Weather data: Open-Meteo (ERA5) · CC BY 4.0', ft_file:'Single file + CDN assets (D3, Google Fonts)',
-  up_live:'live gameday temps: Open-Meteo · ', up_off:'weather feed unavailable here — open the hosted site · ',
-  up_norm:'normals approximate until the ERA5 pass',
+  
   up_norm_live:'normals: ERA5 1961–1990, per-date (±7-day window)',
   pre_note_live:'computed from ERA5 · 1991–2020 vs 1961–1990',
-  nation_USA:'USA', nation_MEX:'Mexico', nation_CAN:'Canada'
+  nation_USA:'USA', nation_MEX:'Mexico', nation_CAN:'Canada',
+  tab_news:'Reading list',
+  news_h:'Reading list',
+  news_kicker:'Reporting and research on heat, climate and this World Cup, collected by hand during the tournament.',
+  table_note:'avg anomaly per match · all scored matches',
+  rec_sub:'single highest gameday anomaly of the tournament',
+  map_cap:'City heat, not pitch conditions — several venues are roofed and climate-controlled.',
+  fx_note:'knockout stage first · all 104 below',
+  fx_all:'Show all 104 matches',
+  fx_less:'Show the knockout stage only',
+  st_nodata:'no data',
+  md_final:(d,n)=>`Final · ${d} matchdays · ${n} of 104 matches scored`,
+  up_file:'Final temperatures: results.json (ERA5 archive via Open-Meteo)',
+  up_browser:'Final temperatures: loaded from the Open-Meteo ERA5 archive in your browser (results.json not saved yet)',
+  up_none:'Final temperatures could not be loaded',
+  up_loading:'Loading final temperatures…',
+  up_norm_off:'normals could not be loaded',
+  up_save:'Save results.json',
+  rb_h:"How it's scored",
+  rb5p:'No single hot match day proves climate change, and the winner here "ran hottest above its own past this tournament" — not "most affected by climate change." That title belongs to the pre-season form.',
+  rb8p:'Gameday highs and feels-like temperatures: ERA5 reanalysis (ECMWF / Copernicus) via the Open-Meteo historical weather API, saved once in results.json (CC BY 4.0). Historical normals: the same ERA5 archive, in baselines.json. Schedule and knockout teams: FIFA\'s published 2026 calendar and results.',
+  rb9t:'Limits',
+  rb9p:'This is city heat, not pitch heat: one reading per city from a grid about 25–30 km wide, so a stadium can run hotter or cooler. Several venues are roofed or climate-controlled. The score uses air temperature only, so humid heat and dry heat at the same reading count the same.',
+  rb10t:'Feels like',
+  rb10p:'The table of the 10 hottest matches adds Open-Meteo\'s apparent temperature, which folds in humidity and wind. It is there for context and is not part of the score. It is not a wet-bulb globe temperature (WBGT), the usual measure of heat stress in sport.',
+  pre_note:'needs baselines.json',
+  rd_r32:'Round of 32',
+  rd_r16:'Round of 16',
+  rd_qf:'Quarter-final',
+  rd_sf:'Semi-final',
+  rd_3rd:'Third-place match',
+  rd_final:'Final',
+  fin_k:'Final · tournament ended July 19, 2026',
+  fin_winner:(n,v)=>`${n} wins the cup nobody wants: its host cities ran ${v} above their 1961–1990 normal, per match.`,
+  fin_champ:'On the pitch, Spain beat Argentina 1–0 after extra time in the final at New York New Jersey Stadium (FIFA).',
+  fin_avg:n=>`average anomaly across ${n} scored matches`,
+  fin_above:'matches hotter than their city\'s 1961–1990 normal',
+  fin_city:n=>`hottest host city on average · ${n} matches`,
+  fin_meta:'Gameday highs and normals: ERA5 reanalysis via Open-Meteo',
+  fin_how:"How it's scored",
+  fin_loading:'Loading the final numbers…',
+  fin_none:'The final temperatures could not be loaded. Please try again later.',
+  t_loading:'Loading the final numbers…',
+  t_none:'No temperatures loaded.',
+  hot_h:'The 10 hottest matches',
+  hot_note:'by anomaly · feels-like adds humidity and wind',
+  hot_match:'Match',
+  hot_city:'City',
+  hot_high:'High',
+  hot_anom:'vs normal',
+  hot_feels:'Feels like',
+  hot_cap:'High is the ERA5 daily maximum air temperature. Feels like is Open-Meteo\'s daily maximum apparent temperature from the same data, which adds humidity and wind. It is not part of the score.',
+  map_aria:'Map of the 16 host cities, coloured by average heat anomaly. Each city is a button that lists its matches.',
+  map_offline:'The basemap needs an internet connection; the city dots still work.',
+  no_data:'no data',
+  vs_normal:'vs its 1961–1990 normal',
+  matches_n:'matches',
+  lg_to:'to',
+  trend_aria:'Tournament trend: each host nation’s daily average anomaly (dots) and running average (lines)',
+  w_aria:"Competing nations' capitals placed by heat anomaly against their own 1961–1990 normals",
+  w_normal_lbl:'1961–90 NORMAL',
+  w_lg_above:'capital above its own normal',
+  w_lg_below:'below',
+  ft_credit:'Made by Octavio Izaurralde',
+  ft_repo:'Code and data on GitHub',
+  ft_csv:'Download the match table (CSV)'
 },
 es:{
   brand:'La Copa Caliente',
   eyebrow:'Copa Mundial FIFA 26 · 11 jun – 19 jul · 104 partidos · 16 ciudades',
   standfirst:'Tres países anfitriones. Una copa que nadie quiere ganar. Cada partido se puntúa por temperatura: cuántos grados más caliente estuvo la máxima de la ciudad sede ese día frente a su propia normal de 1961–1990. Se promedia por partido, así que organizar más juegos no da ventaja.',
-  tab_host:'Tabla de calor', tab_world:'Tabla mundial', tab_news:'Noticias', tab_about:'Acerca de',
-  pre_h:'Forma de pretemporada', pre_note:'ilustrativo — se calculará con ERA5',
+  tab_host:'Tabla de calor', tab_world:'Tabla mundial', tab_about:'Acerca de',
+  pre_h:'Forma de pretemporada', 
   pre_kicker:'El calentamiento ya está en los libros antes del primer balón: las ciudades sede de cada país hoy corren así de más calientes, en promedio, que en 1961–1990. El torneo solo decide el clima encima.',
   pre_meta:'promedio de ciudades sede · 1991–2020 vs 1961–1990 · jun–jul',
   since_USA:"desde USA '94", since_MEX:"desde México '86", since_CAN:'primera Copa en suelo canadiense',
-  table_h:'La tabla', table_note:'anomalía media por partido · solo partidos jugados',
+  table_h:'La tabla', 
   th_pos:'Pos', th_nation:'País', th_p:'PJ', th_form:'Forma', th_anom:'Anom',
   played:'jugados', cities:'ciudades', more_n:n=>`+${n} más`,
-  t_opens:'Posiciones por forma de pretemporada hasta el primer pitazo — la tabla en vivo abre el 11 de junio.',
-  t_early:'† inicio de temporada — la tabla se asienta tras ~5 partidos.',
-  t_star:'* valor de pronóstico o en juego',
+  
   t_heat:'zona de calor — liderar no es un trofeo', t_cool:'zona fría',
   rec_l:'El premio “Calor Dorado”',
-  rec_sub:'la mayor anomalía de un solo partido hasta ahora',
   sh_copied:'Copiado ✓',
   press_h:'Para prensa', press_note:'resalta, copia y pega — o usa el botón', press_copy:'Copiar para tu publicación',
   wx_byday:'Por jornada', wx_cap:'Capital:', wx_day:'jornada', wx_days:'jornadas', wx_fc:'* pronóstico', wx_none:'Aún sin jornadas registradas.',
   map_h:'Las sedes', map_note:'toca una ciudad para ver sus partidos',
-  lg_below:'bajo lo normal', lg_near:'cerca de lo normal', lg_fc:'solo pronóstico', lg_size:'tamaño del punto = partidos como sede',
-  map_cap:'Calor de la ciudad, no de la cancha — varios estadios son techados y climatizados. Puntos sólidos: partidos jugados; anillos: pronósticos.',
-  fx_h:'Partidos y resultados', fx_note:'los pronósticos se afinan ~16 días antes',
+  lg_below:'bajo lo normal', lg_near:'cerca de lo normal', lg_size:'tamaño del punto = partidos como sede',
+  fx_h:'Partidos y resultados', 
   trend_h:'Tendencia del torneo', trend_note:'media diaria vs media acumulada', trend_daily:'media diaria', trend_run:'media acumulada', trend_empty:'Aún sin partidos jugados — la tendencia se construye al terminar los juegos.',
-  st_final:'final', st_live:'en juego', st_forecast:'pronóstico', st_scheduled:'pendiente', capitals:'capitales',
+  st_final:'final', capitals:'capitales',
   w_h:'La tabla mundial', w_note:'las 48 selecciones, puntuadas en casa · capitales en sus jornadas',
   w_kicker:'La misma métrica, en versión global: la capital de cada selección, medida los días que esa selección juega. De tres a ocho días cada una, así que cualquier puesto individual es sobre todo clima del día — la señal climática es el conteo de abajo. Sin calentamiento, cerca de la mitad de las capitales quedaría bajo su normal de 1961–1990.',
   w_count:(a,b)=>`<b>${a} de ${b}</b> capitales por encima de su normal de 1961–90`,
-  w_fc:' (pronósticos*)', w_opens:'Abre el 11 de junio',
-  w_none:'Aún sin lecturas de capitales — primera jornada el 11 de junio.',
+  
   w_all:n=>`ver las ${n}`, w_collapse:'contraer a mejores y peores 5',
-  md_pre:n=>`Jornada <b>0</b> — arranca en ${n} día${n===1?'':'s'}`,
-  md:(d,p)=>`Jornada <b>${d}</b> — ${p} de 104 jugados`,
+  
   cc_normal:'normal 1961–90', cc_close:'cerrar',
-  rb_h:'El reglamento',
   rb1t:'La línea base', rb1p:'Las anomalías se miden contra un promedio fijo de 1961–1990 para cada ciudad y fecha (ventana de ±7 días). Comparar con una normal antigua hace que el calentamiento acumulado quede encima del clima diario — esa es la señal climática.',
   rb2t:'Clima vs tiempo', rb2p:'Un partido caluroso es tiempo. El promedio de los partidos de un país carga un sesgo de calentamiento de un grado o más — pero un solo torneo sigue siendo clima más suerte. El valor esperado es clima; una temporada concreta es ruidosa.',
   rb3t:'Regla de una fuente', rb3p:'Las anomalías finales se registran con el mismo producto de datos que la línea base (archivo ERA5), nunca con otro modelo de pronóstico — mezclar fuentes añadiría un desfase falso, peor en ciudades de altura como Ciudad de México.',
   rb4t:'Crecimiento urbano', rb4p:'Las ciudades han crecido desde 1961–1990, y parte del calentamiento local es urbanización, no cambio climático global. La malla gruesa del reanálisis amortigua esta isla de calor urbana, pero no la elimina.',
-  rb5t:'Lo que no afirmamos', rb5p:'Un solo día caluroso no prueba el cambio climático, y el líder en vivo "corre más caliente sobre su propio pasado este torneo" — no es "el más afectado por el cambio climático". Ese título pertenece a la forma de pretemporada.',
+  rb5t:'Lo que no afirmamos', 
   rb6t:'La tabla mundial', rb6p:'Cada selección se mide solo en su capital y solo en sus jornadas — de tres a ocho días. Con una muestra tan pequeña, cualquier puesto individual es sobre todo tiempo; la señal climática es el conteo de capitales sobre la línea, donde sin calentamiento la mitad quedaría debajo.',
   rb7t:'Capitales y estaciones', rb7p:'Capitales oficiales en todo — Londres, Edimburgo y Cardiff para las selecciones del Reino Unido; Canberra, no Sídney; Brasilia, no Río. Cada capital se compara solo con su propio pasado, así que un invierno austral compite en igualdad con un verano boreal.',
-  rb8t:'Fuentes', rb8p:'Temperaturas y pronósticos: Open-Meteo (API meteorológica abierta, CC BY 4.0). Normales históricas: reanálisis ERA5 (ECMWF) vía el archivo de Open-Meteo. Calendario: el calendario oficial 2026 publicado por la FIFA. El sitio obtiene temperaturas frescas en cada visita.',
-  news_h:'Noticias', news_note:'curado a mano · los enlaces abren el artículo original',
-  news_kicker:'Reportajes e investigación sobre calor, clima y este Mundial. La lista se carga de news.json — actualízala con el editor de noticias y vuelve a publicar para refrescarla.',
+  rb8t:'Fuentes', 
+  news_note:'curado a mano · los enlaces abren el artículo original',
   ft_data:'Datos meteorológicos: Open-Meteo (ERA5) · CC BY 4.0', ft_file:'Archivo único + recursos CDN (D3, Google Fonts)',
-  up_live:'temperaturas en vivo: Open-Meteo · ', up_off:'datos del clima no disponibles aquí — abre el sitio publicado · ',
-  up_norm:'normales aproximadas hasta el pase ERA5',
+  
   up_norm_live:'normales: ERA5 1961–1990, por fecha (ventana ±7 días)',
   pre_note_live:'calculado con ERA5 · 1991–2020 vs 1961–1990',
-  nation_USA:'EE. UU.', nation_MEX:'México', nation_CAN:'Canadá'
+  nation_USA:'EE. UU.', nation_MEX:'México', nation_CAN:'Canadá',
+  tab_news:'Lecturas',
+  news_h:'Lecturas',
+  news_kicker:'Reportajes e investigación sobre calor, clima y este Mundial, reunidos a mano durante el torneo.',
+  table_note:'anomalía media por partido · todos los partidos puntuados',
+  rec_sub:'la mayor anomalía de un solo partido en todo el torneo',
+  map_cap:'Calor de la ciudad, no de la cancha — varios estadios son techados y climatizados.',
+  fx_note:'primero las eliminatorias · los 104 abajo',
+  fx_all:'Ver los 104 partidos',
+  fx_less:'Ver solo las eliminatorias',
+  st_nodata:'sin datos',
+  md_final:(d,n)=>`Final · ${d} jornadas · ${n} de 104 partidos puntuados`,
+  up_file:'Temperaturas finales: results.json (archivo ERA5 vía Open-Meteo)',
+  up_browser:'Temperaturas finales: cargadas del archivo ERA5 de Open-Meteo en tu navegador (results.json aún no guardado)',
+  up_none:'No se pudieron cargar las temperaturas finales',
+  up_loading:'Cargando temperaturas finales…',
+  up_norm_off:'no se pudieron cargar las normales',
+  up_save:'Guardar results.json',
+  rb_h:'Cómo se puntúa',
+  rb5p:'Un solo día caluroso no prueba el cambio climático, y el ganador aquí "corrió más caliente sobre su propio pasado este torneo" — no es "el más afectado por el cambio climático". Ese título pertenece a la forma de pretemporada.',
+  rb8p:'Máximas del día y sensación térmica: reanálisis ERA5 (ECMWF / Copernicus) vía la API histórica de Open-Meteo, guardadas una vez en results.json (CC BY 4.0). Normales históricas: el mismo archivo ERA5, en baselines.json. Calendario y equipos de eliminatorias: el calendario y los resultados 2026 publicados por la FIFA.',
+  rb9t:'Límites',
+  rb9p:'Es calor de la ciudad, no de la cancha: una lectura por ciudad de una malla de unos 25–30 km, así que un estadio puede estar más caliente o más fresco. Varios estadios son techados o climatizados. La puntuación usa solo la temperatura del aire, así que el calor húmedo y el seco con la misma lectura cuentan igual.',
+  rb10t:'Sensación térmica',
+  rb10p:'La tabla de los 10 partidos más calurosos añade la temperatura aparente de Open-Meteo, que suma humedad y viento. Está como contexto y no forma parte de la puntuación. No es la temperatura de globo y bulbo húmedo (WBGT), la medida habitual del estrés por calor en el deporte.',
+  pre_note:'necesita baselines.json',
+  rd_r32:'Dieciseisavos',
+  rd_r16:'Octavos',
+  rd_qf:'Cuartos de final',
+  rd_sf:'Semifinal',
+  rd_3rd:'Tercer puesto',
+  rd_final:'Final',
+  fin_k:'Final · el torneo terminó el 19 de julio de 2026',
+  fin_winner:(n,v)=>`${n} gana la copa que nadie quiere: sus ciudades sede estuvieron ${v} sobre su normal de 1961–1990, por partido.`,
+  fin_champ:'En la cancha, España venció 1–0 a Argentina en la prórroga de la final en el estadio de Nueva York Nueva Jersey (FIFA).',
+  fin_avg:n=>`anomalía media en ${n} partidos puntuados`,
+  fin_above:'partidos más calurosos que la normal 1961–1990 de su ciudad',
+  fin_city:n=>`ciudad sede más calurosa en promedio · ${n} partidos`,
+  fin_meta:'Máximas y normales: reanálisis ERA5 vía Open-Meteo',
+  fin_how:'Cómo se puntúa',
+  fin_loading:'Cargando los números finales…',
+  fin_none:'No se pudieron cargar las temperaturas finales. Inténtalo más tarde.',
+  t_loading:'Cargando los números finales…',
+  t_none:'No hay temperaturas cargadas.',
+  hot_h:'Los 10 partidos más calurosos',
+  hot_note:'por anomalía · la sensación térmica suma humedad y viento',
+  hot_match:'Partido',
+  hot_city:'Ciudad',
+  hot_high:'Máxima',
+  hot_anom:'vs normal',
+  hot_feels:'Sensación',
+  hot_cap:'Máxima es la temperatura máxima diaria del aire en ERA5. Sensación es la temperatura aparente máxima diaria de Open-Meteo con los mismos datos, que suma humedad y viento. No forma parte de la puntuación.',
+  map_aria:'Mapa de las 16 ciudades sede, coloreadas por anomalía media de calor. Cada ciudad es un botón que muestra sus partidos.',
+  map_offline:'El mapa base necesita conexión a internet; los puntos de las ciudades siguen funcionando.',
+  no_data:'sin datos',
+  vs_normal:'vs su normal 1961–1990',
+  matches_n:'partidos',
+  lg_to:'a',
+  trend_aria:'Tendencia del torneo: anomalía media diaria de cada país anfitrión (puntos) y media acumulada (líneas)',
+  w_aria:'Capitales de las selecciones según su anomalía de calor frente a sus propias normales de 1961–1990',
+  w_normal_lbl:'NORMAL 1961–90',
+  w_lg_above:'capital sobre su propia normal',
+  w_lg_below:'debajo',
+  ft_credit:'Hecho por Octavio Izaurralde',
+  ft_repo:'Código y datos en GitHub',
+  ft_csv:'Descargar la tabla de partidos (CSV)'
 }};
 const T = k => { const v=(I18N[state.lang]&&I18N[state.lang][k])??I18N.en[k]; return v??k; };
 const tName = c => state.lang==='es' ? (TEAMS[c].es||TEAMS[c].name) : TEAMS[c].name;
 const nName = c => T('nation_'+c);
+function roundOf(m){ return m.id===104?'final': m.id===103?'3rd': m.id>=101?'sf': m.id>=97?'qf': m.id>=89?'r16': m.id>=73?'r32': null; }
 function matchLabel(m){
-  if(m.tc) return tName(m.tc[0])+' v '+tName(m.tc[1]);
+  if(m.tc){ const pair = tName(m.tc[0])+' v '+tName(m.tc[1]); const rd = roundOf(m); return rd ? T('rd_'+rd)+' · '+pair : pair; }
   if(state.lang!=='es') return m.teams;
   return m.teams.replace('Round of 32','Dieciseisavos').replace('Round of 16','Octavos')
     .replace('Quarter-final','Cuartos de final').replace('Semi-final','Semifinal')
@@ -836,7 +1021,7 @@ function setLang(l){
   state.lang = l;
   syncLangButtons();
   applyStatic();
-loadBaselines(); renderAll();
+  renderAll(); renderNews();
 }
 function syncLangButtons(){
   [['lEN','en'],['lES','es'],['ftEN','en'],['ftES','es']].forEach(([id,lang])=>{
@@ -850,17 +1035,11 @@ const conv = c => state.unit==='C' ? c : c*1.8;
 const fmtA = a => a==null ? '—' : (conv(a)>=0?'+':'') + conv(a).toFixed(1) + '°' + state.unit;
 const dayDiff = (a,b) => Math.round((Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate()) - Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate()))/86400000);
 const dOf = m => new Date(m.date+'T12:00:00Z');
-const dfmt = s => new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'});
+const dfmt = s => new Date(s+'T12:00:00Z').toLocaleDateString(state.lang==='es'?'es-MX':'en-US',{timeZone:'UTC',month:'short',day:'numeric'});
 
-function statusOf(m){
-  const diff = dayDiff(dOf(m), state.today);
-  if(diff < 0) return 'final';
-  if(diff === 0) return inPlayWindow() ? 'live' : (m.gameday != null ? 'forecast' : 'scheduled');
-  if(diff <= HORIZON_DAYS && m.gameday != null) return 'forecast';
-  return 'scheduled';
-}
+function statusOf(m){ return m.gameday!=null ? 'final' : 'nodata'; }
 const anomalyOf = m => m.gameday==null ? null : r1(m.gameday - baselineFor(m.city, m.date));
-const isPlayed = m => { const s=statusOf(m); return s==='final'||s==='live'; };
+const isPlayed = m => m.gameday!=null;
 
 function countryRow(code){
   const played = MATCHES.filter(m => CITIES[m.city].country===code && isPlayed(m) && m.gameday!=null)
@@ -871,11 +1050,16 @@ function countryRow(code){
   return {code, n, score, form};
 }
 function cityStats(code){
-  const fin = MATCHES.filter(m=>m.city===code && isPlayed(m) && m.gameday!=null);
-  const fc  = MATCHES.filter(m=>m.city===code && statusOf(m)==='forecast');
+  const fin = MATCHES.filter(m=>m.city===code && isPlayed(m));
   if(fin.length) return {mode:'final', a:r1(fin.reduce((s,m)=>s+anomalyOf(m),0)/fin.length), n:fin.length};
-  if(fc.length)  return {mode:'forecast', a:r1(fc.reduce((s,m)=>s+anomalyOf(m),0)/fc.length), n:fc.length};
   return {mode:'none', a:null, n:0};
+}
+// Text colours: darker steps of the same palette so every number passes 4.5:1 on the page backgrounds.
+function thermText(a){
+  if(a==null) return 'var(--faint)';
+  if(a<=-1.5) return '#1F5F9F'; if(a<=-0.4) return '#2A6890';
+  if(a<0.4) return '#5A5F66'; if(a<1.5) return '#86560F';
+  if(a<2.5) return '#9E4710'; if(a<3.5) return '#B02E2E'; return '#8C2B2B';
 }
 function thermColor(a){
   if(a==null) return '#C9CDD2';
@@ -887,26 +1071,24 @@ const v = name => getComputedStyle(document.documentElement).getPropertyValue(na
 
 function renderMasthead(){
   const md = document.getElementById('matchday');
-  const diff = dayDiff(state.today, KICKOFF);
-  if(diff < 0) md.innerHTML = T('md_pre')(-diff);
-  else {
-    const total = MATCHES.filter(isPlayed).length;
-    md.innerHTML = T('md')(diff+1, total);
-  }
-  document.getElementById('updated').textContent = (weatherLive ? T('up_live') : T('up_off')) + T(BASE?'up_norm_live':'up_norm');
+  const lastDay = dayDiff(new Date(FINAL_DATE+'T12:00:00Z'), KICKOFF) + 1;
+  md.innerHTML = T('md_final')(lastDay, MATCHES.filter(isPlayed).length);
+  const up = document.getElementById('updated');
+  up.innerHTML = T('up_'+dataSource) + ' · ' + T(BASE?'up_norm_live':'up_norm_off') +
+    (dataSource==='browser' ? ` · <button class="csvbtn" onclick="downloadResults()">${T('up_save')}</button>` : '');
 }
 
-const preVal = c => (BASE && BASE.preseason && BASE.preseason[c]!=null) ? BASE.preseason[c] : PRESEASON[c];
-const sinceVal = c => (BASE && BASE.since && BASE.since[c]!=null) ? BASE.since[c] : SINCE[c].delta;
+const preVal = c => (BASE && BASE.preseason && BASE.preseason[c]!=null) ? BASE.preseason[c] : null;
+const sinceVal = c => (BASE && BASE.since && BASE.since[c]!=null) ? BASE.since[c] : null;
 function renderPreseason(){
   const pn=document.getElementById('prenote'); if(pn) pn.innerHTML=T(BASE?'pre_note_live':'pre_note');
   document.getElementById('preseason').innerHTML = ['CAN','MEX','USA']
-    .sort((a,b)=>preVal(b)-preVal(a))
+    .sort((a,b)=>(preVal(b)??-99)-(preVal(a)??-99))
     .map((c,i)=>{
       const s = SINCE[c];
       const lab = T('since_'+c);
       const sd = sinceVal(c);
-      const since = sd==null ? lab : `${fmtA(sd)} ${lab}`;
+      const since = (sd==null || c==='CAN') ? lab : `${fmtA(sd)} ${lab}`;
       return `<div class="pcard"><div class="hd"><span class="pp">${i+1}</span>${flag(c)}<span class="n">${nName(c)}</span></div>
       <div class="v">${fmtA(preVal(c))}</div>
       <div class="m">${T('pre_meta')}</div>
@@ -928,15 +1110,14 @@ function renderRecord(){
   let best=null, bestA=-Infinity;
   played.forEach(m=>{ const a=anomalyOf(m); if(a!=null && a>bestA){ bestA=a; best=m; } });
   if(!best){ el.hidden = true; el.innerHTML=''; return; }
-  const st = statusOf(best);
   el.hidden = false;
   el.innerHTML = `<div class="rtx">
       <div class="rl">${T('rec_l')}</div>
       <div class="rrow">
-        <span class="rv" style="color:${thermColor(bestA)}">${fmtA(bestA)}${st==='live'?'*':''}</span>
+        <span class="rv" style="color:${thermText(bestA)}">${fmtA(bestA)}</span>
         <span class="rm">${CITIES[best.city].name} · ${dfmt(best.date)} · ${matchLabel(best)}</span>
       </div>
-      <div class="rm" style="font-size:11px;color:#9A6E14;margin-top:2px;">${T('rec_sub')}</div>
+      <div class="rm" style="font-size:12px;color:#7E5A0F;margin-top:2px;">${T('rec_sub')}</div>
     </div>
     <svg class="tro" width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M7 4h10v2.5a5 5 0 0 1-10 0V4z" fill="#D9A626"/>
@@ -950,8 +1131,7 @@ function renderRecord(){
 function renderTable(){
   const rows = ['USA','MEX','CAN'].map(countryRow);
   const anyPlayed = rows.some(r=>r.n>0);
-  if(anyPlayed) rows.sort((a,b)=> (b.score??-99) - (a.score??-99));
-  else rows.sort((a,b)=> PRESEASON[b.code] - PRESEASON[a.code]);
+  rows.sort((a,b)=> (b.score??-99) - (a.score??-99));
   const el = document.getElementById('ncards');
   el.innerHTML = rows.map((r,i)=>{
     const zone = i===0 ? 'zone-heat' : i===rows.length-1 ? 'zone-cool' : '';
@@ -960,7 +1140,7 @@ function renderTable(){
       .sort((a,b)=> (b.cs.a??-99) - (a.cs.a??-99));
     const MAXC = 4;
     const shown = cities.slice(0,MAXC).map(({k,cs})=>{
-      const val = cs.a==null ? '—' : fmtA(cs.a) + (cs.mode==='forecast' ? '*' : '');
+      const val = cs.a==null ? '—' : fmtA(cs.a);
       return `${CITIES[k].name} ${val}`;
     }).join(' · ');
     const moreN = cities.length - MAXC;
@@ -970,16 +1150,14 @@ function renderTable(){
     const dag = (r.n>0 && r.n<5) ? '<span class="dag">†</span>' : '';
     return `<div class="ncard ${zone}" role="listitem">
       <div class="hd"><span class="pos">${i+1}</span>${flag(r.code,'flag sm')}<span class="nm">${nName(r.code)}</span></div>
-      <div class="v" style="color:${r.score==null?'var(--faint)':thermColor(r.score)}">${fmtA(r.score)}${dag}</div>
+      <div class="v" style="color:${thermText(r.score)}">${fmtA(r.score)}${dag}</div>
       <div class="meta">${r.n} ${T('played')} · ${cities.length} ${T('cities')}</div>
       <div class="formrow">${chips}</div>
       <div class="cities">${cityLine}</div>
     </div>`;
   }).join('');
   const bits = [];
-  if(!anyPlayed) bits.push(T('t_opens'));
-  if(rows.some(r=>r.n>0 && r.n<5)) bits.push(T('t_early'));
-  bits.push(T('t_star'));
+  if(!anyPlayed) bits.push(T(dataSource==='loading' ? 't_loading' : 't_none'));
   bits.push(`<span class="zonekey"><span class="sq" style="background:var(--vhot)"></span>${T('t_heat')}</span>`);
   bits.push(`<span class="zonekey"><span class="sq" style="background:var(--cold)"></span>${T('t_cool')}</span>`);
   document.getElementById('tfoot').innerHTML = bits.map(b=>`<span>${b}</span>`).join('');
@@ -990,18 +1168,17 @@ function renderLegend(){
   document.getElementById('legend').innerHTML =
     `<span><span class="sw" style="background:${v('--cold')}"></span>${T('lg_below')}</span>
      <span><span class="sw" style="background:${v('--neutral')}"></span>${T('lg_near')}</span>
-     <span><span class="sw" style="background:${v('--hot')}"></span>${t1}° to ${t3}°</span>
+     <span><span class="sw" style="background:${v('--hot')}"></span>${t1}° ${T('lg_to')} ${t3}°</span>
      <span><span class="sw" style="background:${v('--xhot')}"></span>${t3}°+</span>
-     <span><span class="sw ring"></span>forecast only</span>
-     <span style="color:var(--faint)">${T('lg_size')}</span>
-     <span class="lg-note" style="color:var(--faint)">${T('map_note')}</span>`;
+     <span>${T('lg_size')}</span>
+     <span class="lg-note">${T('map_note')}</span>`;
 }
 
 let dotsLayer = null;
 function buildMap(){
   const W=600, H=470;
   const svg = d3.select('#map').append('svg').attr('viewBox',`0 0 ${W} ${H}`)
-    .attr('role','img').attr('aria-label','Map of the 16 host cities coloured by heat anomaly');
+    .attr('role','group').attr('aria-label', T('map_aria'));
   const frame = {type:'MultiPoint', coordinates:[[-127,15.5],[-66,15.5],[-127,52.5],[-66,52.5]]};
   const proj = d3.geoConicEqualArea().parallels([20,50]).rotate([96,0])
     .fitExtent([[10,10],[W-10,H-10]], frame);
@@ -1015,7 +1192,7 @@ function buildMap(){
       .attr('x',p[0]-27).attr('y',p[1]-9).attr('width',21).attr('height',14);
     lbls.append('text').attr('x',p[0]).attr('y',p[1]+2.5)
       .attr('font-family','"Barlow Condensed",sans-serif').attr('font-weight',600)
-      .attr('font-size',13).attr('letter-spacing','.16em').attr('fill','#82867B').text(o.t);
+      .attr('font-size',13).attr('letter-spacing','.16em').attr('fill','#63676E').text(o.t);
   });
   d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(world=>{
     const feats = topojson.feature(world, world.objects.countries).features
@@ -1024,7 +1201,7 @@ function buildMap(){
       .attr('fill',f=>({'United States of America':'#F2EDE1','Canada':'#E7EEF4','Mexico':'#EAF0DF'})[f.properties.name]||'#EFEFE8')
       .attr('stroke','#BCC0B4').attr('stroke-width',0.9);
   }).catch(()=>{ land.append('text').attr('x',W/2).attr('y',H/2).attr('text-anchor','middle')
-      .attr('font-size',12).attr('fill','#8E939B').text('basemap needs an internet connection — city dots still live'); });
+      .attr('font-size',12).attr('fill','#63676E').text(T('map_offline')); });
   window._proj = proj;
   renderDots();
 }
@@ -1034,19 +1211,12 @@ function renderDots(){
   Object.keys(CITIES).forEach(k=>{
     const c = CITIES[k], cs = cityStats(k), p = window._proj([c.lon, c.lat]);
     const r = 5 + c.mtot*0.6;
-    const liveHere = MATCHES.some(m=>m.city===k && statusOf(m)==='live');
-    if(liveHere){
-      dotsLayer.append('circle').attr('class','pulse')
-        .attr('cx',p[0]).attr('cy',p[1]).attr('r',r)
-        .attr('fill','none').attr('stroke', cs.a==null ? '#C9CDD2' : thermColor(cs.a)).attr('stroke-width',2);
-    }
     const dot = dotsLayer.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',r)
       .attr('tabindex',0).attr('role','button').style('cursor','pointer')
-      .attr('aria-label', `${c.name}: ${cs.a==null?'no data yet':fmtA(cs.a)+(cs.mode==='forecast'?' (forecast)':'')}`);
-    if(cs.mode==='final') dot.attr('fill',thermColor(cs.a)).attr('fill-opacity',.9).attr('stroke','#fff').attr('stroke-width',1.4);
-    else if(cs.mode==='forecast') dot.attr('fill','#fff').attr('fill-opacity',.85).attr('stroke',thermColor(cs.a)).attr('stroke-width',2.5);
-    else dot.attr('r',4).attr('fill','#C9CDD2').attr('stroke','#fff').attr('stroke-width',1);
-    dot.append('title').text(`${c.name} ${cs.a==null?'—':fmtA(cs.a)}${cs.mode==='forecast'?' (forecast)':''}`);
+      .attr('aria-label', `${c.name}: ${cs.a==null ? T('no_data') : fmtA(cs.a)+' '+T('vs_normal')+' · '+cs.n+' '+T('matches_n')}`);
+    if(cs.mode==='final') dot.attr('fill',thermColor(cs.a)).attr('fill-opacity',.95).attr('stroke','#161616').attr('stroke-width',1);
+    else dot.attr('r',4).attr('fill','#fff').attr('stroke','#63676E').attr('stroke-width',1.2);
+    dot.append('title').text(`${c.name} ${cs.a==null?'—':fmtA(cs.a)}`);
     const open = ()=>{ state.selectedCity = k; renderCityCard(); };
     dot.on('click', open).on('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); }});
     dotsLayer.append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',Math.max(r+7,15))
@@ -1070,33 +1240,72 @@ function renderCityCard(){
       <button onclick="state.selectedCity=null;renderCityCard()">${T('cc_close')}</button></div>
     <ul>${ms.map(m=>{
       const st = statusOf(m), a = anomalyOf(m);
-      const av = (st==='scheduled') ? '—' : fmtA(a) + ((st==='forecast'||st==='live')?'*':'');
+      const av = fmtA(a);
       return `<li><span class="d">${dfmt(m.date)}</span><span class="t">${matchLabel(m)}</span>
-        <span class="a" style="color:${st==='scheduled'?'var(--faint)':thermColor(a)}">${av}</span>
+        <span class="a" style="color:${thermText(a)}">${av}</span>
         <span class="pill ${st}">${T('st_'+st)}</span></li>`;
     }).join('')}</ul>`;
   el.classList.add('open');
 }
 
 function renderStrip(){
-  const sorted = [...MATCHES].sort((a,b)=> dOf(a)-dOf(b));
-  let idx = sorted.findIndex(m=>statusOf(m)==='live');
-  if(idx<0) idx = sorted.findIndex(m=>['forecast','scheduled'].includes(statusOf(m)));
-  if(idx<0) idx = sorted.length-1;
-  const win = sorted.slice(Math.max(0,idx-2), Math.max(0,idx-2)+8);
+  const sorted = [...MATCHES].sort((a,b)=> dOf(a)-dOf(b) || a.id-b.id);
+  const win = state.fixAll ? sorted : sorted.filter(m=>m.id>=89);
   document.getElementById('strip').innerHTML = win.map(m=>{
     const st = statusOf(m), a = anomalyOf(m);
-    const anomTxt = (st==='scheduled') ? '<span class="anom" style="color:var(--faint)">—</span>'
-      : `<span class="anom" style="color:${thermColor(a)}">${fmtA(a)}${(st==='forecast'||st==='live')?'*':''}</span>`;
+    const anomTxt = `<span class="anom" style="color:${thermText(a)}">${fmtA(a)}</span>`;
     const clash = m.tc ? `<div class="clash">${T('capitals')} · ${m.tc.map(t=>{
       const ca = capAnomOn(t, m.date);
-      return `${t} ${ca==null?'—':fmtA(ca)+((st==='forecast'||st==='live')?'*':'')}`;
+      return `${t} ${ca==null?'—':fmtA(ca)}`;
     }).join(' v ')}</div>` : '';
     return `<div class="mc"><div class="top"><span class="d">${dfmt(m.date)}</span><span class="pill ${st}">${T('st_'+st)}</span></div>
       <div class="teams">${matchLabel(m)}</div>
       <div class="bot"><span class="loc">${CITIES[m.city].name} · ${CITIES[m.city].venue}</span>${anomTxt}</div>
       ${clash}</div>`;
   }).join('');
+  const b = document.getElementById('fixtoggle');
+  if(b){ b.textContent = state.fixAll ? T('fx_less') : T('fx_all'); b.setAttribute('aria-expanded', !!state.fixAll); }
+}
+function toggleFix(){ state.fixAll = !state.fixAll; renderStrip(); }
+
+/* ---- Final summary and the 10 hottest matches ---- */
+function scoredMatches(){ return MATCHES.filter(m=>isPlayed(m) && anomalyOf(m)!=null); }
+function renderFinal(){
+  const el = document.getElementById('final'); if(!el) return;
+  const ms = scoredMatches();
+  const head = `<p class="fk" id="h-final">${T('fin_k')}</p>`;
+  const champ = `<p class="fs">${T('fin_champ')}</p>`;
+  if(!ms.length){
+    el.innerHTML = head + `<h2 class="fh">${T(dataSource==='loading'?'fin_loading':'fin_none')}</h2>` + champ;
+    return;
+  }
+  const rows = ['USA','MEX','CAN'].map(countryRow).sort((a,b)=>(b.score??-99)-(a.score??-99));
+  const top = rows[0];
+  const avg = r1(ms.reduce((s,m)=>s+anomalyOf(m),0)/ms.length);
+  const above = ms.filter(m=>anomalyOf(m)>0).length;
+  const cities = Object.keys(CITIES).map(k=>({k, cs:cityStats(k)})).filter(x=>x.cs.a!=null).sort((a,b)=>b.cs.a-a.cs.a);
+  const hc = cities[0];
+  el.innerHTML = head +
+    `<h2 class="fh">${T('fin_winner')(nName(top.code), fmtA(top.score))}</h2>` + champ +
+    `<ul class="fnums">
+      <li><b>${fmtA(avg)}</b><span>${T('fin_avg')(ms.length)}</span></li>
+      <li><b>${above} / ${ms.length}</b><span>${T('fin_above')}</span></li>
+      <li><b>${CITIES[hc.k].name} ${fmtA(hc.cs.a)}</b><span>${T('fin_city')(hc.cs.n)}</span></li>
+    </ul>
+    <p class="fmeta">${T('fin_meta')} · <a href="#h-rules" onclick="setTab('about')">${T('fin_how')}</a></p>`;
+}
+function renderHot10(){
+  const el = document.getElementById('hot10'); if(!el) return;
+  const ms = scoredMatches().sort((a,b)=>anomalyOf(b)-anomalyOf(a)).slice(0,10);
+  if(!ms.length){ el.innerHTML = `<p style="padding:12px;margin:0;color:var(--faint)">${T('t_none')}</p>`; return; }
+  const deg = c => c==null ? '—' : (state.unit==='C' ? c.toFixed(1)+'°C' : (c*1.8+32).toFixed(0)+'°F');
+  el.innerHTML = `<table class="hot10"><caption class="sr-only">${T('hot_h')}</caption><thead><tr>
+      <th scope="col">#</th><th scope="col">${T('hot_match')}</th><th scope="col">${T('hot_city')}</th>
+      <th scope="col" class="num">${T('hot_high')}</th><th scope="col" class="num">${T('hot_anom')}</th><th scope="col" class="num">${T('hot_feels')}</th></tr></thead><tbody>` +
+    ms.map((m,i)=>`<tr><td>${i+1}</td><td>${matchLabel(m)}<br><span style="color:var(--muted)">${dfmt(m.date)}</span></td>
+      <td>${CITIES[m.city].name}</td><td class="num">${deg(m.gameday)}</td>
+      <td class="num" style="color:${thermText(anomalyOf(m))}">${fmtA(anomalyOf(m))}</td><td class="num">${deg(m.feels)}</td></tr>`).join('') +
+    `</tbody></table>`;
 }
 
 function renderWorld(){
@@ -1107,12 +1316,12 @@ function renderWorld(){
   const fcOnly = played.length===0;
   const above = base.filter(r=>r.a>0).length;
   document.getElementById('wcount').innerHTML = base.length
-    ? T('w_count')(above, base.length) + (fcOnly?` <span style="color:var(--faint)">${T('w_fc')}</span>`:'')
-    : T('w_opens');
+    ? T('w_count')(above, base.length)
+    : T(dataSource==='loading' ? 't_loading' : 't_none');
 
   const W=720,H=100,pad=46,MIN=-4,MAX=6,y0=78;
   const x = vC => pad + (Math.max(MIN,Math.min(MAX,vC))-MIN)/(MAX-MIN)*(W-2*pad);
-  const ticks=[-4,-2,0,2,4,6].map(t=>`<line x1="${x(t)}" y1="${y0}" x2="${x(t)}" y2="${y0+5}" stroke="#B5B5A8"/><text x="${x(t)}" y="${y0+17}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#8E939B">${t===0?'0':(conv(t)>0?'+':'')+conv(t).toFixed(0)}°</text>`).join('');
+  const ticks=[-4,-2,0,2,4,6].map(t=>`<line x1="${x(t)}" y1="${y0}" x2="${x(t)}" y2="${y0+5}" stroke="#B5B5A8"/><text x="${x(t)}" y="${y0+17}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#63676E">${t===0?'0':(conv(t)>0?'+':'')+conv(t).toFixed(0)}°</text>`).join('');
   const dots = active.map((r,i)=>{
     const cy = 26 + (i%3)*16, cx = x(r.a);
     const hollow = r.mode==='forecast';
@@ -1120,10 +1329,10 @@ function renderWorld(){
     return `<circle cx="${cx}" cy="${cy}" r="5" ${style}><title>${TEAMS[r.code].name} (${TEAMS[r.code].capital}) ${fmtA(r.a)}${hollow?'*':''} · ${r.n} day${r.n===1?'':'s'}</title></circle>`;
   }).join('');
   document.getElementById('wstrip').innerHTML = active.length
-    ? `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Competing nations' capitals placed by heat anomaly against their own 1961–1990 normals">
+    ? `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T('w_aria')}">
         <line x1="${pad}" y1="${y0}" x2="${W-pad}" y2="${y0}" stroke="#D2D2C9"/>
         <line x1="${x(0)}" y1="14" x2="${x(0)}" y2="${y0}" stroke="#161616" stroke-width="1.5"/>
-        <text x="${x(0)+6}" y="16" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="10" letter-spacing=".12em" fill="#161616">1961–90 NORMAL</text>
+        <text x="${x(0)+6}" y="16" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="12" letter-spacing=".12em" fill="#161616">${T('w_normal_lbl')}</text>
         ${ticks}${dots}</svg>` : '';
 
   const sorted=[...base].sort((a,b)=>b.a-a.a);
@@ -1132,11 +1341,11 @@ function renderWorld(){
     const open = r.code===state.worldExp;
     return `<div class="wrow${open?' open':''}" onclick="toggleWorldRow('${r.code}')"><div class="wpos">${pos}</div><div class="code3">${r.code}</div>
     <div class="wn">${tName(r.code)}<p class="wcap">${TEAMS[r.code].capital}</p></div>
-    <div class="wp">${r.n}</div><div class="wa" style="color:${thermColor(r.a)}">${fmtA(r.a)}${star}</div><div class="wchev">${open?'⌄':'›'}</div></div>${open?worldExpHTML(r.code):''}`;
+    <div class="wp">${r.n}</div><div class="wa" style="color:${thermText(r.a)}">${fmtA(r.a)}${star}</div><div class="wchev">${open?'⌄':'›'}</div></div>${open?worldExpHTML(r.code):''}`;
   };
   let html='';
   if(!sorted.length){
-    html=`<div class="wrow"><div class="wpos">–</div><div></div><div class="wn" style="color:var(--faint)">${T('w_none')}</div><div></div><div></div><div></div></div>`;
+    html=`<div class="wrow"><div class="wpos">–</div><div></div><div class="wn" style="color:var(--faint)">${T(dataSource==='loading' ? 't_loading' : 't_none')}</div><div></div><div></div><div></div></div>`;
   } else if(state.worldOpen || sorted.length<=10){
     html = sorted.map((r,i)=>rowHTML(r,i+1)).join('');
     if(sorted.length>10) html+=`<div class="wgap"><button onclick="toggleWorld()">${T('w_collapse')}</button></div>`;
@@ -1156,7 +1365,7 @@ function worldExpHTML(code){
   if(!samples.length) return `<div class="wexp"><p class="xmeta">${T('wx_none')}</p></div>`;
   const days = samples.map(s=>{
     const fc = (s.st==='forecast'||s.st==='scheduled');
-    return `<div class="xd"><span class="xdate">${dfmt(s.date)}${fc?'*':''}</span><span style="color:${thermColor(s.a)}">${fmtA(s.a)}</span></div>`;
+    return `<div class="xd"><span class="xdate">${dfmt(s.date)}${fc?'*':''}</span><span style="color:${thermText(s.a)}">${fmtA(s.a)}</span></div>`;
   }).join('');
   const anyFc = samples.some(s=>s.st==='forecast'||s.st==='scheduled');
   const meta = `${T('wx_cap')} ${TEAMS[code].capital} · ${samples.length} ${samples.length===1?T('wx_day'):T('wx_days')}${anyFc?' · '+T('wx_fc'):''}`;
@@ -1222,19 +1431,19 @@ function renderTrend(){
 
   const svg = d3.select(chart).html('')
     .append('svg').attr('viewBox',`0 0 ${W} ${H}`)
-    .attr('role','img').attr('aria-label','Tournament trend: each nation’s daily average anomaly (dots) and running tournament average (lines)');
+    .attr('role','img').attr('aria-label', T('trend_aria'));
   const g = svg.append('g').attr('transform',`translate(${pad.l},${pad.t})`);
 
   yScale.ticks(6).forEach(t=>{
     g.append('line').attr('x1',0).attr('x2',inner.w).attr('y1',yScale(t)).attr('y2',yScale(t))
       .attr('stroke','#E5E5DE').attr('stroke-width',0.6);
     g.append('text').attr('x',-7).attr('y',yScale(t)+3).attr('text-anchor','end')
-      .attr('font-family','IBM Plex Mono,monospace').attr('font-size',10).attr('fill','#8E939B')
+      .attr('font-family','IBM Plex Mono,monospace').attr('font-size',12).attr('fill','#63676E')
       .text((conv(t)>0?'+':'')+conv(t).toFixed(0)+'°');
   });
   xScale.ticks(d3.timeWeek.every(1)).forEach(t=>{
     g.append('text').attr('x',xScale(t)).attr('y',inner.h+18).attr('text-anchor','middle')
-      .attr('font-family','IBM Plex Mono,monospace').attr('font-size',10).attr('fill','#8E939B')
+      .attr('font-family','IBM Plex Mono,monospace').attr('font-size',12).attr('fill','#63676E')
       .text(d3.timeFormat('%b %d')(t));
   });
   g.append('line').attr('x1',0).attr('x2',inner.w).attr('y1',inner.h).attr('y2',inner.h)
@@ -1263,7 +1472,7 @@ function renderTrend(){
 }
 
 /* ---- Share & press ---------------------------------------------------- */
-const SITE_URL = 'https://copacaliente.kiosco.us/';
+const SITE_URL = 'https://octavio-iz.github.io/Copa-Caliente/';
 const HOST_NAME = { en:{USA:'The USA',MEX:'Mexico',CAN:'Canada'}, es:{USA:'Estados Unidos',MEX:'México',CAN:'Canadá'} };
 const isES = () => state.lang==='es';
 
@@ -1275,8 +1484,8 @@ function goldenLine(){
   if(!best) return null;
   const city=CITIES[best.city].name, when=dfmt(best.date), val=fmtA(bestA), lbl=matchLabel(best);
   return isES()
-    ? `El “Calor Dorado” del Mundial 2026 hasta ahora: ${city} estuvo ${val} por encima de su propia normal de 1961–1990 (${lbl}, ${when}).`
-    : `The Golden Heat of the 2026 World Cup so far: ${city} ran ${val} above its own 1961–1990 normal (${lbl}, ${when}).`;
+    ? `El “Calor Dorado” del Mundial 2026: ${city} estuvo ${val} por encima de su propia normal de 1961–1990 (${lbl}, ${when}).`
+    : `The Golden Heat of the 2026 World Cup: ${city} ran ${val} above its own 1961–1990 normal (${lbl}, ${when}).`;
 }
 function standingsLine(){
   const rows=['USA','MEX','CAN'].map(countryRow);
@@ -1285,15 +1494,15 @@ function standingsLine(){
   const top=rows[0]; if(top.score==null) return null;
   const nm=HOST_NAME[isES()?'es':'en'][top.code], val=fmtA(top.score);
   return isES()
-    ? `${nm} encabeza la Copa Caliente: ${val} por encima de la normal de 1961–1990 de sus ciudades sede, la anomalía más alta de las tres anfitrionas.`
-    : `${nm} leads the Copa Caliente — ${val} above its host cities’ own 1961–1990 normal, hottest of the three host nations.`;
+    ? `${nm} ganó la Copa Caliente: terminó ${val} por encima de la normal de 1961–1990 de sus ciudades sede, la anomalía más alta de las tres anfitrionas.`
+    : `${nm} won the Copa Caliente, finishing ${val} above its host cities’ own 1961–1990 normal, the hottest of the three host nations.`;
 }
 function pressText(){
   const lead = standingsLine() || goldenLine();
   if(isES()){
-    return `La Copa Caliente puntúa el Mundial 2026 por el calor: cada partido se mide por cuánto superó la máxima del día en la ciudad sede su propia normal de 1961–1990 (calculada con el archivo ERA5 de Open-Meteo), promediada por partido para que albergar más partidos no dé ventaja. ${lead?lead+' ':''}Clasificación en vivo, las 48 naciones y la metodología completa: ${SITE_URL}`;
+    return `La Copa Caliente puntúa el Mundial 2026 por el calor: cada partido se mide por cuánto superó la máxima del día en la ciudad sede su propia normal de 1961–1990 (calculada con el archivo ERA5 de Open-Meteo), promediada por partido para que albergar más partidos no dé ventaja. ${lead?lead+' ':''}Resultados finales, las 48 naciones y la metodología completa: ${SITE_URL}`;
   }
-  return `The Copa Caliente scores the 2026 World Cup by heat: every match is rated by how far the host city’s gameday high ran above its own 1961–1990 normal (computed from the Open-Meteo ERA5 archive), averaged per match so hosting more games confers no advantage. ${lead?lead+' ':''}Live standings, all 48 nations, and the full method: ${SITE_URL}`;
+  return `The Copa Caliente scores the 2026 World Cup by heat: every match is rated by how far the host city’s gameday high ran above its own 1961–1990 normal (computed from the Open-Meteo ERA5 archive), averaged per match so hosting more games confers no advantage. ${lead?lead+' ':''}Final results, all 48 nations and the full method: ${SITE_URL}`;
 }
 function renderPress(){ const el=document.getElementById('press-text'); if(el) el.textContent = pressText(); }
 function copyPress(btn){
@@ -1303,7 +1512,7 @@ function copyPress(btn){
 }
 
 function renderAll(){
-  renderMasthead(); renderPreseason(); renderTable(); renderRecord(); renderLegend(); renderDots(); renderCityCard(); renderStrip(); renderTrend(); renderWorld(); renderPress();
+  renderMasthead(); renderFinal(); renderPreseason(); renderTable(); renderRecord(); renderLegend(); renderDots(); renderCityCard(); renderStrip(); renderHot10(); renderTrend(); renderWorld(); renderPress();
 }
 function setUnit(u){
   state.unit = u;
@@ -1319,7 +1528,7 @@ buildMap();
 renderAll();
 renderNews();
 loadNews();
-fetchWeather();
+loadBaselines().then(loadResults);
 </script>
 </body>
 </html>

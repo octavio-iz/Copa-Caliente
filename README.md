@@ -11,7 +11,7 @@ Page: https://octavio-iz.github.io/Copa-Caliente/
 - `index.html`: the whole dashboard in one file (D3 and TopoJSON from public CDNs). No build step.
 - `results.json`: the final gameday temperatures, from the ERA5 archive. Made by `scripts/build_results.py`.
 - `baselines.json`: each host city's and capital's 1961–1990 normal for every tournament date (ERA5, ±7-day window), plus the pre-season numbers.
-- `news.json`: the reading list.
+- `news.json`: the reading list, from before the opening match to two weeks after the final (Aug 2, 2026). Items may carry a one-line `summary` and `summary_es`.
 - `copa-caliente-card.png`: the link-preview image.
 - `scripts/build_results.py`: pulls the final temperatures and writes `results.json`.
 - `.github/workflows/build-results.yml`: runs the script on GitHub and commits `results.json`.

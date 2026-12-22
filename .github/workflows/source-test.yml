@@ -2,23 +2,18 @@ name: Source test
 on:
   push:
     branches: [source-test]
-    paths: ['source-test/run.py']
+    paths: ['source-test/results_land.py']
 permissions:
   contents: write
 jobs:
   test:
-    strategy:
-      fail-fast: false
-      matrix:
-        variant: [default, seamless, land, era5_nearest]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: timeout 480 python3 source-test/run.py ${{ matrix.variant }}
-      - if: always()
-        run: |
+      - run: python3 source-test/results_land.py
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source-test && git commit -qm "Source test output"
-          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 3; done
+          git add source-test/*.json && git commit -qm "2026 highs from ERA5-Land"
+          git pull -q --rebase && git push -q

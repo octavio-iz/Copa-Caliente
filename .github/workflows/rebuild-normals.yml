@@ -1,0 +1,31 @@
+name: Rebuild the 1961-1990 normals
+
+# Downloads the ERA5 daily highs behind baselines.json into normals-raw/ on this branch.
+on:
+  push:
+    branches: [rebuild-normals]
+    paths: ['.github/workflows/rebuild-normals.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download, saving after each part
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          save() { git add normals-raw && { git diff --cached --quiet || git commit -qm "$1"; } && git push -q; }
+          python3 scripts/build_baselines.py download cities & pid=$!
+          while kill -0 $pid 2>/dev/null; do sleep 240; save "Raw ERA5 highs for the host cities" || true; done
+          wait $pid
+          save "Raw ERA5 highs for the host cities"
+          python3 scripts/build_baselines.py download capitals || true
+          save "Raw ERA5 highs for the capitals"

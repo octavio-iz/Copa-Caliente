@@ -4,7 +4,7 @@
 What it does
   1. Reads the 16 host cities and the 48 capitals from index.html, like build_results.py.
   2. Downloads the daily maximum temperature (ERA5 reanalysis, through the Open-Meteo
-     archive) for June 1 - July 31 of every year needed.
+     archive) for every year needed: June 1 - July 31, or up to July 26 for the capitals.
   3. For each place and each date from June 8 to July 19, averages every daily high
      within 7 days of that date over 1961-1990: 15 days x 30 years = 450 values.
   4. For the host cities, also works out the pre-season numbers (June-July average of
@@ -25,14 +25,13 @@ about an hour and the capitals about an hour and a half.
 Needs Python 3.8+ and an internet connection. No extra packages.
 Data: Open-Meteo (CC BY 4.0), ERA5 reanalysis by ECMWF / Copernicus.
 """
+import http.client
 import json
 import math
 import re
 import sys
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 from build_results import API, INDEX, MODEL, ROOT, parse_index
@@ -52,6 +51,10 @@ def download(part):
     cities, capitals, _ = parse_index()
     points = cities if part == "cities" else capitals
     keys = list(points)
+    last = date(1961, 7, 31 if part == "cities" else 26)
+    days = (last - date(1961, 6, 1)).days + 1
+    host, path = API.split("//")[1].split("/", 1)
+    connection = None
     RAW.mkdir(exist_ok=True)
     for year in years_needed(part):
         out = RAW / f"{part}-{year}.json"
@@ -61,35 +64,39 @@ def download(part):
             "latitude": ",".join(str(points[k][0]) for k in keys),
             "longitude": ",".join(str(points[k][1]) for k in keys),
             "start_date": f"{year}-06-01",
-            "end_date": f"{year}-07-31",
+            "end_date": f"{year}-{last:%m-%d}",
             "daily": "temperature_2m_max",
             "timezone": "auto",
             "models": MODEL,
         })
-        for attempt in range(6):
+        for attempt in range(12):
             try:
-                with urllib.request.urlopen(f"{API}?{query}", timeout=120) as r:
-                    data = json.load(r)
-                break
-            except urllib.error.HTTPError as e:
-                reason = e.read().decode("utf-8", "replace")[:200]
-                print(f"  {year}: {e.code} {reason}", file=sys.stderr, flush=True)
-                if attempt == 5 or "Daily" in reason:
-                    sys.exit("Stopped. Run the same command again later to carry on.")
-                time.sleep(900 if "Hourly" in reason else 70)
-            except OSError as e:
-                if attempt == 5:
-                    raise
+                # One connection for all requests: opening a new one each time often hangs.
+                connection = connection or http.client.HTTPSConnection(host, timeout=30)
+                connection.request("GET", f"/{path}?{query}")
+                response = connection.getresponse()
+                body = response.read().decode("utf-8")
+                if response.status == 200:
+                    data = json.loads(body)
+                    break
+                print(f"  {year}: {response.status} {body[:200]}", file=sys.stderr, flush=True)
+                if "Daily" in body:
+                    sys.exit("Stopped at the daily limit. Run the same command again tomorrow to carry on.")
+                time.sleep(900 if "Hourly" in body else 70)
+            except (OSError, http.client.HTTPException) as e:
                 print(f"  {year}: {e}", file=sys.stderr, flush=True)
-                time.sleep(30)
+                connection = None
+                time.sleep(5)
+        else:
+            sys.exit("Stopped after 12 tries. Run the same command again to carry on.")
         out.write_text(json.dumps({k: loc["daily"]["temperature_2m_max"] for k, loc in zip(keys, data)}), encoding="utf-8")
         print(part, year, flush=True)
         # Two weeks of data for one place is one call.
-        time.sleep(len(keys) * 61 / 14 / CALLS_PER_HOUR * 3600)
+        time.sleep(len(keys) * days / 14 / CALLS_PER_HOUR * 3600)
 
 
 def load(part, years):
-    """{place: {year: [61 daily highs, June 1 first]}}"""
+    """{place: {year: [daily highs, June 1 first]}}"""
     raw = {}
     for year in years:
         file = RAW / f"{part}-{year}.json"

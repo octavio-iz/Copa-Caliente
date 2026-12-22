@@ -23,7 +23,7 @@
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Copa Caliente — final standings of the 2026 World Cup scored by heat: Canada +3.3°C, Mexico +1.7°C, USA +0.9°C per match." />
+<meta property="og:image:alt" content="The Copa Caliente — final standings of the 2026 World Cup scored by heat: Canada +3.6°C, Mexico +1.4°C, USA +0.9°C per match." />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="es_419" />
 
@@ -32,11 +32,9 @@
 <meta name="twitter:title" content="The Copa Caliente — the 2026 World Cup, scored by heat" />
 <meta name="twitter:description" content="The 2026 World Cup, scored by heat: how far each host nation's gameday highs ran above its own 1961–1990 normal. A cup nobody wants to win." />
 <meta name="twitter:image" content="https://octavio-iz.github.io/Copa-Caliente/copa-caliente-card.png" />
-<meta name="twitter:image:alt" content="The Copa Caliente — final standings of the 2026 World Cup scored by heat: Canada +3.3°C, Mexico +1.7°C, USA +0.9°C per match." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet" />
+<meta name="twitter:image:alt" content="The Copa Caliente — final standings of the 2026 World Cup scored by heat: Canada +3.6°C, Mexico +1.4°C, USA +0.9°C per match." />
 <style>
+  @font-face{font-family:"Archivo Black";src:url("vendor/archivo-black-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;}
   :root{
     --paper:#FBFBF8; --surface:#FFFFFF; --ink:#161616; --muted:#5A5F66; --faint:#63676E;
     --line:#E5E5DE; --line2:#D2D2C9;
@@ -349,6 +347,8 @@
     <p class="standfirst" data-i18n="standfirst">Three host nations. A cup no one wants to win. Each match gets a temperature score, based on how much hotter the host city's game day high was than its 1961–1990 normal. Scores are averaged by match, so hosting more games gives no advantage.</p>
   </header>
 
+  <noscript><p class="fwin" style="margin-top:20px">66 of 104 World Cup matches ran hotter than their host city's 1961–1990 normal. Canada finished highest of the three hosts at +3.6°C per match, over only 13 matches, ahead of Mexico (+1.4°C) and the USA (+0.9°C). The charts need JavaScript. / 66 de 104 partidos del Mundial fueron más calurosos que la normal 1961–1990 de su ciudad sede. Los gráficos necesitan JavaScript.</p></noscript>
+
   <div class="tabrow">
     <nav class="tabs" role="tablist" aria-label="Dashboard sections" id="tablist">
     <button class="tab" role="tab" id="tab-host" aria-controls="pane-host" aria-selected="true" onclick="setTab('host')" data-i18n="tab_host">Heat Table</button>
@@ -408,13 +408,13 @@
 
   <div class="dash-fix">
   <section aria-labelledby="h-hot">
-    <div class="shead"><h2 id="h-hot" data-i18n="hot_h">The 10 hottest matches</h2><span class="note" data-i18n="hot_note">by anomaly · feels-like adds humidity and wind</span></div>
+    <div class="shead"><h2 id="h-hot" data-i18n="hot_h">The 10 matches furthest above normal</h2><span class="note" data-i18n="hot_note">by anomaly · feels-like adds humidity and wind</span></div>
     <div class="hot10wrap" id="hot10"></div>
     <p class="cap" data-i18n="hot_cap">High is the ERA5 daily maximum air temperature. Feels like is Open-Meteo's daily maximum apparent temperature from the same data, which adds humidity and wind. It is not part of the score.</p>
   </section>
 
   <section aria-labelledby="h-fix">
-    <div class="shead"><h2 id="h-fix" data-i18n="fx_h">Fixtures &amp; results</h2><span class="note" data-i18n="fx_note">knockout stage first · all 104 below</span></div>
+    <div class="shead"><h2 id="h-fix" data-i18n="fx_h">Fixtures &amp; heat</h2><span class="note" data-i18n="fx_note">knockout stage first · all 104 below</span></div>
     <div class="strip" id="strip"></div>
     <button class="fixtoggle" id="fixtoggle" onclick="toggleFix()" aria-expanded="false"></button>
   </section>
@@ -463,7 +463,7 @@
       <div class="rule"><h3 data-i18n="rb2t">Weather vs climate</h3><p data-i18n="rb2p">One hot match is weather. The average across a nation's matches carries a warming bias, since its host cities' normals have already risen since 1961–1990 (Pre-season form below shows by how much) — but a single tournament is still climate plus luck. The expected value is climate; any one season is noisy.</p></div>
       <div class="rule"><h3 data-i18n="rb3t">One-source rule</h3><p data-i18n="rb3p">Final anomalies are recorded from the same data product as the baseline (ERA5 archive), never from a different forecast model — mixing sources would add a false offset, worst in high-altitude cities like Mexico City.</p></div>
       <div class="rule"><h3 data-i18n="rb4t">City growth</h3><p data-i18n="rb4p">Cities have grown since 1961–1990, and some local warming is urbanisation, not global climate change. The coarse reanalysis grid blunts this urban-heat-island effect, but it does not erase it.</p></div>
-      <div class="rule"><h3 data-i18n="rb5t">What we don't claim</h3><p data-i18n="rb5p">No single hot match day proves climate change, and the winner here "ran hottest above its own past this tournament" — not "most affected by climate change." That title belongs to the pre-season form.</p></div>
+      <div class="rule"><h3 data-i18n="rb5t">What we don't claim</h3><p data-i18n="rb5p">The winner had the hottest matches compared with its own past. That doesn't make it the country most affected by climate change, and no single hot match day proves climate change.</p></div>
       <div class="rule"><h3 data-i18n="rb6t">The world table</h3><p data-i18n="rb6p">Each nation is sampled only at its capital, only on its matchdays — three to eight days. A sample that small makes any single nation's rank mostly weather; the climate tell is the count of capitals above the line, where no warming would leave roughly half below.</p></div>
       <div class="rule"><h3 data-i18n="rb7t">Capitals &amp; seasons</h3><p data-i18n="rb7p">Official capitals throughout — London for England and Edinburgh for Scotland, Canberra not Sydney, Brasília not Rio. Every capital is compared only with its own past, so a Southern Hemisphere winter competes on equal terms with a Northern summer.</p></div>
       <div class="rule"><h3 data-i18n="rb8t">Sources</h3><p data-i18n="rb8p">Gameday highs and feels-like temperatures: ERA5 reanalysis (ECMWF / Copernicus) via the Open-Meteo historical weather API, saved once in results.json (CC BY 4.0). Historical normals: the same ERA5 archive, in baselines.json. Schedule and knockout teams: FIFA's published 2026 calendar and results.</p></div>
@@ -493,15 +493,15 @@
 
   <footer>
     <span data-i18n="ft_data">Weather data: Open-Meteo (ERA5) · CC BY 4.0</span>
-    <span data-i18n="ft_file">Single file + CDN assets (D3, Google Fonts)</span>
+    <span data-i18n="ft_file">No outside scripts: D3 and the map are stored with the page</span>
     <span id="updated"></span>
     <span class="credit"><span data-i18n="ft_credit">Made by Octavio Izaurralde</span> · <a href="https://github.com/octavio-iz/Copa-Caliente" data-i18n="ft_repo">Code and data on GitHub</a> · <button class="csvbtn" onclick="downloadCSV()" data-i18n="ft_csv">Download the match table (CSV)</button></span>
     <span class="ft-lang" role="group" aria-label="Language / Idioma"><button id="ftEN" aria-pressed="true" onclick="setLang('en')">English</button> · <button id="ftES" aria-pressed="false" onclick="setLang('es')">Español</button></span>
   </footer>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson.min.js"></script>
 <script>
 const KICKOFF = new Date('2026-06-11T12:00:00Z');
 const FINAL_DATE = '2026-07-19';
@@ -525,65 +525,64 @@ const FLAGS = {
 const flag = (c, cls='flag') => `<span class="${cls}" aria-hidden="true">${FLAGS[c]}</span>`;
 
 // ---- World table: all 48 qualified nations & their capitals ----
-// baseline = sample 1961–90 late-June daily-max normal (°C); real build bakes per-date values from ERA5.
 const TEAMS = {
-  BRA:{name:'Brazil', es:'Brasil', capital:'Brasília', lat:-15.79, lon:-47.88, baseline:26},
-  ARG:{name:'Argentina', es:'Argentina', capital:'Buenos Aires', lat:-34.60, lon:-58.38, baseline:15},
-  URU:{name:'Uruguay', es:'Uruguay', capital:'Montevideo', lat:-34.90, lon:-56.16, baseline:15},
-  PAR:{name:'Paraguay', es:'Paraguay', capital:'Asunción', lat:-25.26, lon:-57.58, baseline:23},
-  COL:{name:'Colombia', es:'Colombia', capital:'Bogotá', lat:4.71, lon:-74.07, baseline:19},
-  ECU:{name:'Ecuador', es:'Ecuador', capital:'Quito', lat:-0.18, lon:-78.47, baseline:19},
-  PAN:{name:'Panama', es:'Panamá', capital:'Panama City', lat:8.98, lon:-79.52, baseline:31},
-  CUW:{name:'Curaçao', es:'Curazao', capital:'Willemstad', lat:12.11, lon:-68.93, baseline:31},
-  HAI:{name:'Haiti', es:'Haití', capital:'Port-au-Prince', lat:18.59, lon:-72.31, baseline:34},
-  MEX:{name:'Mexico', es:'México', capital:'Mexico City', lat:19.43, lon:-99.13, baseline:24},
-  USA:{name:'USA', es:'Estados Unidos', capital:'Washington DC', lat:38.91, lon:-77.04, baseline:31},
-  CAN:{name:'Canada', es:'Canadá', capital:'Ottawa', lat:45.42, lon:-75.70, baseline:26},
-  ENG:{name:'England', es:'Inglaterra', capital:'London', lat:51.51, lon:-0.13, baseline:21},
-  SCO:{name:'Scotland', es:'Escocia', capital:'Edinburgh', lat:55.95, lon:-3.19, baseline:18},
-  FRA:{name:'France', es:'Francia', capital:'Paris', lat:48.86, lon:2.35, baseline:24},
-  GER:{name:'Germany', es:'Alemania', capital:'Berlin', lat:52.52, lon:13.40, baseline:23},
-  ESP:{name:'Spain', es:'España', capital:'Madrid', lat:40.42, lon:-3.70, baseline:31},
-  POR:{name:'Portugal', es:'Portugal', capital:'Lisbon', lat:38.72, lon:-9.14, baseline:27},
-  NED:{name:'Netherlands', es:'Países Bajos', capital:'Amsterdam', lat:52.37, lon:4.90, baseline:21},
-  BEL:{name:'Belgium', es:'Bélgica', capital:'Brussels', lat:50.85, lon:4.35, baseline:22},
-  CRO:{name:'Croatia', es:'Croacia', capital:'Zagreb', lat:45.81, lon:15.98, baseline:26},
-  SUI:{name:'Switzerland', es:'Suiza', capital:'Bern', lat:46.95, lon:7.45, baseline:23},
-  AUT:{name:'Austria', es:'Austria', capital:'Vienna', lat:48.21, lon:16.37, baseline:25},
-  NOR:{name:'Norway', es:'Noruega', capital:'Oslo', lat:59.91, lon:10.75, baseline:21},
-  JPN:{name:'Japan', es:'Japón', capital:'Tokyo', lat:35.68, lon:139.69, baseline:26},
-  KOR:{name:'South Korea', es:'Corea del Sur', capital:'Seoul', lat:37.57, lon:126.98, baseline:27},
-  AUS:{name:'Australia', es:'Australia', capital:'Canberra', lat:-35.28, lon:149.13, baseline:12},
-  NZL:{name:'New Zealand', es:'Nueva Zelanda', capital:'Wellington', lat:-41.29, lon:174.78, baseline:12},
-  IRN:{name:'Iran', es:'Irán', capital:'Tehran', lat:35.69, lon:51.39, baseline:35},
-  KSA:{name:'Saudi Arabia', es:'Arabia Saudita', capital:'Riyadh', lat:24.71, lon:46.68, baseline:42},
-  QAT:{name:'Qatar', es:'Catar', capital:'Doha', lat:25.29, lon:51.53, baseline:41},
-  JOR:{name:'Jordan', es:'Jordania', capital:'Amman', lat:31.95, lon:35.93, baseline:30},
-  UZB:{name:'Uzbekistan', es:'Uzbekistán', capital:'Tashkent', lat:41.30, lon:69.24, baseline:35},
-  MAR:{name:'Morocco', es:'Marruecos', capital:'Rabat', lat:34.02, lon:-6.84, baseline:26},
-  SEN:{name:'Senegal', es:'Senegal', capital:'Dakar', lat:14.69, lon:-17.44, baseline:29},
-  EGY:{name:'Egypt', es:'Egipto', capital:'Cairo', lat:30.04, lon:31.24, baseline:34},
-  RSA:{name:'South Africa', es:'Sudáfrica', capital:'Pretoria', lat:-25.75, lon:28.19, baseline:20},
-  GHA:{name:'Ghana', es:'Ghana', capital:'Accra', lat:5.60, lon:-0.19, baseline:29},
-  CIV:{name:"Côte d'Ivoire", es:'Costa de Marfil', capital:'Yamoussoukro', lat:6.83, lon:-5.29, baseline:30},
-  ALG:{name:'Algeria', es:'Argelia', capital:'Algiers', lat:36.75, lon:3.06, baseline:28},
-  TUN:{name:'Tunisia', es:'Túnez', capital:'Tunis', lat:36.81, lon:10.18, baseline:30},
-  CPV:{name:'Cape Verde', es:'Cabo Verde', capital:'Praia', lat:14.93, lon:-23.51, baseline:27},
-  CZE:{name:'Czechia', es:'Chequia', capital:'Prague', lat:50.08, lon:14.44, baseline:24},
-  BIH:{name:'Bosnia and Herzegovina', es:'Bosnia y Herzegovina', capital:'Sarajevo', lat:43.86, lon:18.41, baseline:26},
-  TUR:{name:'Türkiye', es:'Turquía', capital:'Ankara', lat:39.93, lon:32.86, baseline:29},
-  SWE:{name:'Sweden', es:'Suecia', capital:'Stockholm', lat:59.33, lon:18.07, baseline:22},
-  IRQ:{name:'Iraq', es:'Irak', capital:'Baghdad', lat:33.31, lon:44.36, baseline:44},
-  COD:{name:'DR Congo', es:'RD del Congo', capital:'Kinshasa', lat:-4.32, lon:15.31, baseline:28}
+  BRA:{name:'Brazil', es:'Brasil', capital:'Brasília', lat:-15.79, lon:-47.88},
+  ARG:{name:'Argentina', es:'Argentina', capital:'Buenos Aires', lat:-34.60, lon:-58.38},
+  URU:{name:'Uruguay', es:'Uruguay', capital:'Montevideo', lat:-34.90, lon:-56.16},
+  PAR:{name:'Paraguay', es:'Paraguay', capital:'Asunción', lat:-25.26, lon:-57.58},
+  COL:{name:'Colombia', es:'Colombia', capital:'Bogotá', lat:4.71, lon:-74.07},
+  ECU:{name:'Ecuador', es:'Ecuador', capital:'Quito', lat:-0.18, lon:-78.47},
+  PAN:{name:'Panama', es:'Panamá', capital:'Panama City', lat:8.98, lon:-79.52},
+  CUW:{name:'Curaçao', es:'Curazao', capital:'Willemstad', lat:12.11, lon:-68.93},
+  HAI:{name:'Haiti', es:'Haití', capital:'Port-au-Prince', lat:18.59, lon:-72.31},
+  MEX:{name:'Mexico', es:'México', capital:'Mexico City', lat:19.43, lon:-99.13},
+  USA:{name:'USA', es:'Estados Unidos', capital:'Washington DC', lat:38.91, lon:-77.04},
+  CAN:{name:'Canada', es:'Canadá', capital:'Ottawa', lat:45.42, lon:-75.70},
+  ENG:{name:'England', es:'Inglaterra', capital:'London', lat:51.51, lon:-0.13},
+  SCO:{name:'Scotland', es:'Escocia', capital:'Edinburgh', lat:55.95, lon:-3.19},
+  FRA:{name:'France', es:'Francia', capital:'Paris', lat:48.86, lon:2.35},
+  GER:{name:'Germany', es:'Alemania', capital:'Berlin', lat:52.52, lon:13.40},
+  ESP:{name:'Spain', es:'España', capital:'Madrid', lat:40.42, lon:-3.70},
+  POR:{name:'Portugal', es:'Portugal', capital:'Lisbon', lat:38.72, lon:-9.14},
+  NED:{name:'Netherlands', es:'Países Bajos', capital:'Amsterdam', lat:52.37, lon:4.90},
+  BEL:{name:'Belgium', es:'Bélgica', capital:'Brussels', lat:50.85, lon:4.35},
+  CRO:{name:'Croatia', es:'Croacia', capital:'Zagreb', lat:45.81, lon:15.98},
+  SUI:{name:'Switzerland', es:'Suiza', capital:'Bern', lat:46.95, lon:7.45},
+  AUT:{name:'Austria', es:'Austria', capital:'Vienna', lat:48.21, lon:16.37},
+  NOR:{name:'Norway', es:'Noruega', capital:'Oslo', lat:59.91, lon:10.75},
+  JPN:{name:'Japan', es:'Japón', capital:'Tokyo', lat:35.68, lon:139.69},
+  KOR:{name:'South Korea', es:'Corea del Sur', capital:'Seoul', lat:37.57, lon:126.98},
+  AUS:{name:'Australia', es:'Australia', capital:'Canberra', lat:-35.28, lon:149.13},
+  NZL:{name:'New Zealand', es:'Nueva Zelanda', capital:'Wellington', lat:-41.29, lon:174.78},
+  IRN:{name:'Iran', es:'Irán', capital:'Tehran', lat:35.69, lon:51.39},
+  KSA:{name:'Saudi Arabia', es:'Arabia Saudita', capital:'Riyadh', lat:24.71, lon:46.68},
+  QAT:{name:'Qatar', es:'Catar', capital:'Doha', lat:25.29, lon:51.53},
+  JOR:{name:'Jordan', es:'Jordania', capital:'Amman', lat:31.95, lon:35.93},
+  UZB:{name:'Uzbekistan', es:'Uzbekistán', capital:'Tashkent', lat:41.30, lon:69.24},
+  MAR:{name:'Morocco', es:'Marruecos', capital:'Rabat', lat:34.02, lon:-6.84},
+  SEN:{name:'Senegal', es:'Senegal', capital:'Dakar', lat:14.69, lon:-17.44},
+  EGY:{name:'Egypt', es:'Egipto', capital:'Cairo', lat:30.04, lon:31.24},
+  RSA:{name:'South Africa', es:'Sudáfrica', capital:'Pretoria', lat:-25.75, lon:28.19},
+  GHA:{name:'Ghana', es:'Ghana', capital:'Accra', lat:5.60, lon:-0.19},
+  CIV:{name:"Côte d'Ivoire", es:'Costa de Marfil', capital:'Yamoussoukro', lat:6.83, lon:-5.29},
+  ALG:{name:'Algeria', es:'Argelia', capital:'Algiers', lat:36.75, lon:3.06},
+  TUN:{name:'Tunisia', es:'Túnez', capital:'Tunis', lat:36.81, lon:10.18},
+  CPV:{name:'Cape Verde', es:'Cabo Verde', capital:'Praia', lat:14.93, lon:-23.51},
+  CZE:{name:'Czechia', es:'Chequia', capital:'Prague', lat:50.08, lon:14.44},
+  BIH:{name:'Bosnia and Herzegovina', es:'Bosnia y Herzegovina', capital:'Sarajevo', lat:43.86, lon:18.41},
+  TUR:{name:'Türkiye', es:'Turquía', capital:'Ankara', lat:39.93, lon:32.86},
+  SWE:{name:'Sweden', es:'Suecia', capital:'Stockholm', lat:59.33, lon:18.07},
+  IRQ:{name:'Iraq', es:'Irak', capital:'Baghdad', lat:33.31, lon:44.36},
+  COD:{name:'DR Congo', es:'RD del Congo', capital:'Kinshasa', lat:-4.32, lon:15.31}
 };
 
 // ---- ERA5 per-date baselines (baselines.json, produced once by baseline-builder.html) ----
+// No fallback values: without a normal there is no score, so the page says it could not load.
 let BASE = null;
-const baselineFor = (k,d) => (BASE && BASE.cities[k] && BASE.cities[k][d]!=null) ? BASE.cities[k][d] : CITIES[k].baseline;
-const capBaseFor  = (c,d) => (BASE && BASE.capitals[c] && BASE.capitals[c][d]!=null) ? BASE.capitals[c][d] : TEAMS[c].baseline;
+const baselineFor = (k,d) => (BASE && BASE.cities[k] && BASE.cities[k][d]!=null) ? BASE.cities[k][d] : null;
+const capBaseFor  = (c,d) => (BASE && BASE.capitals[c] && BASE.capitals[c][d]!=null) ? BASE.capitals[c][d] : null;
 async function loadBaselines(){
   try{ const r = await fetch('baselines.json',{cache:'no-store'}); if(r.ok) BASE = await r.json(); }catch(e){}
-  renderAll();
 }
 // ---- Final results ----
 // results.json is built once by scripts/build_results.py from the Open-Meteo ERA5 archive,
@@ -662,13 +661,13 @@ function downloadCSV(){
 
 function statusOfDate(){ return 'final'; }
 function teamStats(code){
-  const ss = (TEAM_SAMPLES[code]||[]).filter(s=>s.temp!=null).map(s=>({date:s.date, a:r1(s.temp - capBaseFor(code,s.date))}));
+  const ss = (TEAM_SAMPLES[code]||[]).filter(s=>s.temp!=null && capBaseFor(code,s.date)!=null).map(s=>({date:s.date, a:r1(s.temp - capBaseFor(code,s.date))}));
   if(ss.length) return {mode:'final', a:r1(ss.reduce((x,s)=>x+s.a,0)/ss.length), n:ss.length};
   return {mode:'none', a:null, n:0};
 }
 function capAnomOn(code,date){
   const s = TEAM_SAMPLES[code] && TEAM_SAMPLES[code].find(x=>x.date===date);
-  return (s && s.temp!=null) ? r1(s.temp - capBaseFor(code,date)) : null;
+  return (s && s.temp!=null && capBaseFor(code,date)!=null) ? r1(s.temp - capBaseFor(code,date)) : null;
 }
 
 // ---- Newsfeed: loads from news.json (edit with news-editor.html, deploy alongside index.html).
@@ -718,22 +717,22 @@ document.getElementById('tablist').addEventListener('keydown', e=>{
 });
 
 const CITIES = {
-  nyc:{name:'New York/NJ', es:'Nueva York/NJ', venue:'MetLife Stadium', country:'USA', lat:40.81, lon:-74.07, baseline:27, mtot:8},
-  lax:{name:'Los Angeles', es:'Los Ángeles', venue:'SoFi Stadium', country:'USA', lat:33.95, lon:-118.34, baseline:26, mtot:8},
-  dal:{name:'Dallas', es:'Dallas', roof:true, venue:'AT&T Stadium', country:'USA', lat:32.75, lon:-97.09, baseline:33, mtot:9},
-  atl:{name:'Atlanta', es:'Atlanta', roof:true, venue:'Mercedes-Benz Stadium', country:'USA', lat:33.76, lon:-84.40, baseline:30, mtot:8},
-  hou:{name:'Houston', es:'Houston', roof:true, venue:'NRG Stadium', country:'USA', lat:29.68, lon:-95.41, baseline:33, mtot:7},
-  mia:{name:'Miami', es:'Miami', venue:'Hard Rock Stadium', country:'USA', lat:25.96, lon:-80.24, baseline:31, mtot:7},
-  sea:{name:'Seattle', es:'Seattle', venue:'Lumen Field', country:'USA', lat:47.59, lon:-122.33, baseline:21, mtot:6},
-  sfo:{name:'SF Bay Area', es:'Área de la Bahía de SF', venue:"Levi's Stadium", country:'USA', lat:37.40, lon:-121.97, baseline:22, mtot:6},
-  kc:{name:'Kansas City', es:'Kansas City', venue:'Arrowhead Stadium', country:'USA', lat:39.05, lon:-94.48, baseline:30, mtot:6},
-  bos:{name:'Boston', es:'Boston', venue:'Gillette Stadium', country:'USA', lat:42.09, lon:-71.26, baseline:25, mtot:7},
-  phi:{name:'Philadelphia', es:'Filadelfia', venue:'Lincoln Financial Field', country:'USA', lat:39.90, lon:-75.17, baseline:28, mtot:6},
-  mex:{name:'Mexico City', es:'Ciudad de México', venue:'Estadio Azteca', country:'MEX', lat:19.30, lon:-99.15, baseline:24, mtot:5},
-  gdl:{name:'Guadalajara', es:'Guadalajara', venue:'Estadio Akron', country:'MEX', lat:20.68, lon:-103.46, baseline:30, mtot:4},
-  mty:{name:'Monterrey', es:'Monterrey', venue:'Estadio BBVA', country:'MEX', lat:25.67, lon:-100.24, baseline:33, mtot:4},
-  tor:{name:'Toronto', es:'Toronto', venue:'BMO Field', country:'CAN', lat:43.63, lon:-79.42, baseline:25, mtot:6},
-  van:{name:'Vancouver', es:'Vancouver', venue:'BC Place', country:'CAN', lat:49.28, lon:-123.11, baseline:20, mtot:7}
+  nyc:{name:'New York/NJ', es:'Nueva York/NJ', venue:'MetLife Stadium', country:'USA', lat:40.81, lon:-74.07, mtot:8},
+  lax:{name:'Los Angeles', es:'Los Ángeles', venue:'SoFi Stadium', country:'USA', lat:33.95, lon:-118.34, mtot:8},
+  dal:{name:'Dallas', es:'Dallas', roof:true, venue:'AT&T Stadium', country:'USA', lat:32.75, lon:-97.09, mtot:9},
+  atl:{name:'Atlanta', es:'Atlanta', roof:true, venue:'Mercedes-Benz Stadium', country:'USA', lat:33.76, lon:-84.40, mtot:8},
+  hou:{name:'Houston', es:'Houston', roof:true, venue:'NRG Stadium', country:'USA', lat:29.68, lon:-95.41, mtot:7},
+  mia:{name:'Miami', es:'Miami', venue:'Hard Rock Stadium', country:'USA', lat:25.96, lon:-80.24, mtot:7},
+  sea:{name:'Seattle', es:'Seattle', venue:'Lumen Field', country:'USA', lat:47.59, lon:-122.33, mtot:6},
+  sfo:{name:'SF Bay Area', es:'Área de la Bahía de SF', venue:"Levi's Stadium", country:'USA', lat:37.40, lon:-121.97, mtot:6},
+  kc:{name:'Kansas City', es:'Kansas City', venue:'Arrowhead Stadium', country:'USA', lat:39.05, lon:-94.48, mtot:6},
+  bos:{name:'Boston', es:'Boston', venue:'Gillette Stadium', country:'USA', lat:42.09, lon:-71.26, mtot:7},
+  phi:{name:'Philadelphia', es:'Filadelfia', venue:'Lincoln Financial Field', country:'USA', lat:39.90, lon:-75.17, mtot:6},
+  mex:{name:'Mexico City', es:'Ciudad de México', venue:'Estadio Azteca', country:'MEX', lat:19.30, lon:-99.15, mtot:5},
+  gdl:{name:'Guadalajara', es:'Guadalajara', venue:'Estadio Akron', country:'MEX', lat:20.68, lon:-103.46, mtot:4},
+  mty:{name:'Monterrey', es:'Monterrey', venue:'Estadio BBVA', country:'MEX', lat:25.67, lon:-100.24, mtot:4},
+  tor:{name:'Toronto', es:'Toronto', venue:'BMO Field', country:'CAN', lat:43.63, lon:-79.42, mtot:6},
+  van:{name:'Vancouver', es:'Vancouver', venue:'BC Place', country:'CAN', lat:49.28, lon:-123.11, mtot:7}
 };
 
 // 2026 schedule — 104 matches (local dates). Knockout teams from FIFA's knockout-stage results page (read Dec 22, 2026).
@@ -867,7 +866,7 @@ en:{
   wx_byday:'By matchday', wx_cap:'Capital:', wx_day:'matchday', wx_days:'matchdays', wx_fc:'* forecast', wx_none:'No matchdays sampled yet.',
   map_h:'The grounds', map_note:'tap a city for its fixtures',
   lg_below:'below normal', lg_near:'near normal', lg_size:'dot size = matches hosted',
-  fx_h:'Fixtures & results', 
+  fx_h:'Fixtures & heat', 
   trend_h:'Tournament trend', trend_note:'daily average vs running average', trend_daily:'daily average', trend_run:'running average', trend_empty:'No matches played yet — the trend builds as games finish.',
   st_final:'final', capitals:'capitals',
   w_h:'The world table', w_note:'all 48 nations, scored at home · capitals sampled on matchdays',
@@ -886,7 +885,7 @@ en:{
   rb7t:'Capitals & seasons', rb7p:'Official capitals throughout — London for England and Edinburgh for Scotland, Canberra not Sydney, Brasília not Rio. Every capital is compared only with its own past, so a Southern Hemisphere winter competes on equal terms with a Northern summer.',
   rb8t:'Sources', 
   news_note:'curated by hand · links open the original article',
-  ft_data:'Weather data: Open-Meteo (ERA5) · CC BY 4.0', ft_file:'Single file + CDN assets (D3, Google Fonts)',
+  ft_data:'Weather data: Open-Meteo (ERA5) · CC BY 4.0', ft_file:'No outside scripts: D3 and the map are stored with the page',
   
   up_norm_live:'normals: ERA5 1961–1990, per-date (±7-day window)',
   pre_note_live:'computed from ERA5 · 1991–2020 vs 1961–1990',
@@ -909,7 +908,7 @@ en:{
   up_norm_off:'normals could not be loaded',
   up_save:'Save results.json',
   rb_h:"How it's scored",
-  rb5p:'No single hot match day proves climate change, and the winner here "ran hottest above its own past this tournament" — not "most affected by climate change." That title belongs to the pre-season form.',
+  rb5p:'The winner had the hottest matches compared with its own past. That doesn\'t make it the country most affected by climate change, and no single hot match day proves climate change.',
   rb8p:'Gameday highs and feels-like temperatures: ERA5 reanalysis (ECMWF / Copernicus) via the Open-Meteo historical weather API, saved once in results.json (CC BY 4.0). Historical normals: the same ERA5 archive, in baselines.json. Schedule and knockout teams: FIFA\'s published 2026 calendar and results.',
   rb9t:'Limits',
   rb9p:'This is city heat, not pitch heat: one reading per city from a grid about 25–30 km wide, so a stadium can run hotter or cooler. Several venues are roofed or climate-controlled. The score uses air temperature only, so humid heat and dry heat at the same reading count the same.',
@@ -924,7 +923,7 @@ en:{
   rd_final:'Final',
   fin_k:'Final · tournament ended July 19, 2026',
   fin_lead:(a,n)=>`${a} of ${n} World Cup matches ran hotter than their host city's 1961–1990 normal.`,
-  fin_strip:'Every match, in kickoff order. Red ran hotter than normal, blue cooler.',
+  fin_strip:'All 104 matches, by date. Red ran hotter than normal, blue cooler.',
   fin_first:'Jun 11 · opener', fin_last:'Jul 19 · final',
   fin_win2:(n,v,k,m2,v2)=>`${n} finished hottest of the three hosts at ${v} per match, but over only ${k} matches, so its lead over ${m2} (${v2}) is less certain than the gap suggests.`,
   fin_caps:(a,b)=>`team capitals hotter than normal on their match days`,
@@ -933,7 +932,7 @@ en:{
   roof:'indoor', roof_title:'Indoor, climate-controlled stadium. The number is the city\'s outdoor temperature.',
   map_show:'Show the map of the 16 host cities', units_aria:'Temperature units',
   lg_roof:'indoor, climate-controlled (outdoor temperature shown)',
-  tr_wave:'Jul 1–7 heat wave', tr_hot:(c,v)=>`Hottest match · ${c} ${v}`, tr_final:v=>`Final ${v}`,
+  tr_wave:'Eastern heat wave, Jun 30–Jul 4', tr_hot:'Furthest above normal', tr_final:v=>`Final ${v}`,
   map_lbl_CAN:'CANADA', map_lbl_USA:'USA', map_lbl_MEX:'MEXICO',
   fin_winner:(n,v)=>`${n} wins the cup nobody wants: its host cities ran ${v} above their 1961–1990 normal, per match.`,
   fin_champ:'On the pitch, Spain beat Argentina 1–0 after extra time in the final at New York New Jersey Stadium (FIFA).',
@@ -946,7 +945,7 @@ en:{
   fin_none:'The final temperatures could not be loaded. Please try again later.',
   t_loading:'Loading the final numbers…',
   t_none:'No temperatures loaded.',
-  hot_h:'The 10 hottest matches',
+  hot_h:'The 10 matches furthest above normal',
   hot_note:'by anomaly · feels-like adds humidity and wind',
   hot_match:'Match',
   hot_city:'City',
@@ -989,7 +988,7 @@ es:{
   wx_byday:'Por jornada', wx_cap:'Capital:', wx_day:'jornada', wx_days:'jornadas', wx_fc:'* pronóstico', wx_none:'Aún sin jornadas registradas.',
   map_h:'Las sedes', map_note:'toca una ciudad para ver sus partidos',
   lg_below:'bajo lo normal', lg_near:'cerca de lo normal', lg_size:'tamaño del punto = partidos como sede',
-  fx_h:'Partidos y resultados', 
+  fx_h:'Partidos y calor', 
   trend_h:'Tendencia del torneo', trend_note:'media diaria vs media acumulada', trend_daily:'media diaria', trend_run:'media acumulada', trend_empty:'Aún sin partidos jugados — la tendencia se construye al terminar los juegos.',
   st_final:'final', capitals:'capitales',
   w_h:'La tabla mundial', w_note:'las 48 selecciones, puntuadas en casa · capitales en sus jornadas',
@@ -1008,7 +1007,7 @@ es:{
   rb7t:'Capitales y estaciones', rb7p:'Capitales oficiales en todo — Londres para Inglaterra y Edimburgo para Escocia; Canberra, no Sídney; Brasilia, no Río. Cada capital se compara solo con su propio pasado, así que un invierno austral compite en igualdad con un verano boreal.',
   rb8t:'Fuentes', 
   news_note:'curado a mano · los enlaces abren el artículo original',
-  ft_data:'Datos meteorológicos: Open-Meteo (ERA5) · CC BY 4.0', ft_file:'Archivo único + recursos CDN (D3, Google Fonts)',
+  ft_data:'Datos meteorológicos: Open-Meteo (ERA5) · CC BY 4.0', ft_file:'Sin scripts externos: D3 y el mapa se guardan con la página',
   
   up_norm_live:'normales: ERA5 1961–1990, por fecha (ventana ±7 días)',
   pre_note_live:'calculado con ERA5 · 1991–2020 vs 1961–1990',
@@ -1031,7 +1030,7 @@ es:{
   up_norm_off:'no se pudieron cargar las normales',
   up_save:'Guardar results.json',
   rb_h:'Cómo se puntúa',
-  rb5p:'Un solo día caluroso no prueba el cambio climático, y el ganador aquí "corrió más caliente sobre su propio pasado este torneo" — no es "el más afectado por el cambio climático". Ese título pertenece a la forma de pretemporada.',
+  rb5p:'La ganadora tuvo los partidos más calurosos frente a su propio pasado. Eso no la convierte en el país más afectado por el cambio climático, y un solo día caluroso no lo prueba.',
   rb8p:'Máximas del día y sensación térmica: reanálisis ERA5 (ECMWF / Copernicus) vía la API histórica de Open-Meteo, guardadas una vez en results.json (CC BY 4.0). Normales históricas: el mismo archivo ERA5, en baselines.json. Calendario y equipos de eliminatorias: el calendario y los resultados 2026 publicados por la FIFA.',
   rb9t:'Límites',
   rb9p:'Es calor de la ciudad, no de la cancha: una lectura por ciudad de una malla de unos 25–30 km, así que un estadio puede estar más caliente o más fresco. Varios estadios son techados o climatizados. La puntuación usa solo la temperatura del aire, así que el calor húmedo y el seco con la misma lectura cuentan igual.',
@@ -1046,7 +1045,7 @@ es:{
   rd_final:'Final',
   fin_k:'Final · el torneo terminó el 19 de julio de 2026',
   fin_lead:(a,n)=>`${a} de ${n} partidos del Mundial fueron más calurosos que la normal 1961–1990 de su ciudad sede.`,
-  fin_strip:'Cada partido, en orden. Rojo: más calor que lo normal; azul: más fresco.',
+  fin_strip:'Los 104 partidos, por fecha. Rojo: más calor que lo normal. Azul: menos.',
   fin_first:'11 jun · inauguración', fin_last:'19 jul · final',
   fin_win2:(n,v,k,m2,v2)=>`${n} terminó como la anfitriona más calurosa, con ${v} por partido, pero en solo ${k} partidos, así que su ventaja sobre ${m2} (${v2}) es menos segura de lo que parece.`,
   fin_caps:(a,b)=>`capitales de las selecciones más calurosas que lo normal en sus días de partido`,
@@ -1055,7 +1054,7 @@ es:{
   roof:'techado', roof_title:'Estadio techado y climatizado. La cifra es la temperatura exterior de la ciudad.',
   map_show:'Ver el mapa de las 16 ciudades sede', units_aria:'Unidades de temperatura',
   lg_roof:'techado y climatizado (se muestra la temperatura exterior)',
-  tr_wave:'Ola de calor, 1–7 jul', tr_hot:(c,v)=>`Partido más caluroso · ${c} ${v}`, tr_final:v=>`Final ${v}`,
+  tr_wave:'Ola de calor en el este, 30 jun–4 jul', tr_hot:'Más por encima de lo normal', tr_final:v=>`Final ${v}`,
   map_lbl_CAN:'CANADÁ', map_lbl_USA:'EE. UU.', map_lbl_MEX:'MÉXICO',
   fin_winner:(n,v)=>`${n} gana la copa que nadie quiere: sus ciudades sede estuvieron ${v} sobre su normal de 1961–1990, por partido.`,
   fin_champ:'En la cancha, España venció 1–0 a Argentina en la prórroga de la final en el estadio de Nueva York Nueva Jersey (FIFA).',
@@ -1068,7 +1067,7 @@ es:{
   fin_none:'No se pudieron cargar las temperaturas finales. Inténtalo más tarde.',
   t_loading:'Cargando los números finales…',
   t_none:'No hay temperaturas cargadas.',
-  hot_h:'Los 10 partidos más calurosos',
+  hot_h:'Los 10 partidos más por encima de lo normal',
   hot_note:'por anomalía · la sensación térmica suma humedad y viento',
   hot_match:'Partido',
   hot_city:'Ciudad',
@@ -1130,8 +1129,8 @@ const dOf = m => new Date(m.date+'T12:00:00Z');
 const dfmt = s => new Date(s+'T12:00:00Z').toLocaleDateString(state.lang==='es'?'es-MX':'en-US',{timeZone:'UTC',month:'short',day:'numeric'});
 
 function statusOf(m){ return m.gameday!=null ? 'final' : 'nodata'; }
-const anomalyOf = m => m.gameday==null ? null : r1(m.gameday - baselineFor(m.city, m.date));
-const isPlayed = m => m.gameday!=null;
+const anomalyOf = m => { const n = baselineFor(m.city, m.date); return (m.gameday==null || n==null) ? null : r1(m.gameday - n); };
+const isPlayed = m => anomalyOf(m)!=null;
 
 function countryRow(code){
   const played = MATCHES.filter(m => CITIES[m.city].country===code && isPlayed(m) && m.gameday!=null)
@@ -1299,7 +1298,7 @@ function buildMap(){
       .attr('font-family','-apple-system,BlinkMacSystemFont,system-ui,sans-serif').attr('font-weight',600)
       .attr('font-size',13).attr('letter-spacing','.12em').style('fill','var(--faint)').text(T('map_lbl_'+o.c));
   });
-  d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(world=>{
+  d3.json('vendor/countries-110m.json').then(world=>{
     const feats = topojson.feature(world, world.objects.countries).features
       .filter(f=>['United States of America','Canada','Mexico'].includes(f.properties.name));
     land.selectAll('path').data(feats).join('path').attr('d',path)
@@ -1335,7 +1334,7 @@ function renderDots(){
 function cityNormText(k){
   if(BASE && BASE.cities[k]){ const vs=Object.values(BASE.cities[k]); const m=vs.reduce((a,b)=>a+b,0)/vs.length;
     return state.unit==='C' ? m.toFixed(1)+'°C' : (m*1.8+32).toFixed(1)+'°F'; }
-  return state.unit==='C' ? CITIES[k].baseline.toFixed(0)+'°C' : Math.round(CITIES[k].baseline*1.8+32)+'°F';
+  return '—';
 }
 function renderCityCard(){
   const el = document.getElementById('citycard');
@@ -1577,8 +1576,8 @@ function renderTrend(){
     .style('stroke','var(--ink)').attr('stroke-width',1);
   g.append('line').attr('x1',0).attr('x2',inner.w).attr('y1',yScale(0)).attr('y2',yScale(0))
     .style('stroke','var(--ink)').attr('stroke-width',1.5);
-  // Jul 1-7 heat wave band
-  const w0 = px('2026-07-01') - 4, w1 = px('2026-07-07') + 4;
+  // Eastern heat wave band: Toronto, Philadelphia, New York and Boston ran far above normal Jun 30 to Jul 4
+  const w0 = px('2026-06-30') - 4, w1 = px('2026-07-04') + 4;
   g.insert('rect',':first-child').attr('x',w0).attr('y',0).attr('width',w1-w0).attr('height',inner.h).style('fill','var(--wave)');
   g.append('text').attr('x',(w0+w1)/2).attr('y',-26).attr('text-anchor','middle')
     .attr('font-family','-apple-system,system-ui,sans-serif').attr('font-weight',600).attr('font-size',12).style('fill','var(--t6)').text(T('tr_wave'));
@@ -1594,7 +1593,7 @@ function renderTrend(){
     g.append('text').attr('x',anchor==='end'?x-4:x+4).attr('y',-10).attr('text-anchor',anchor)
       .attr('font-family','ui-monospace,Menlo,monospace').attr('font-size',12).style('fill','var(--ink)').text(label);
   };
-  if(hottest) marker(hottest, T('tr_hot')(cName(hottest.city), fmtA(anomalyOf(hottest))), 'end');
+  if(hottest) marker(hottest, T('tr_hot')+' · '+cName(hottest.city)+' '+fmtA(anomalyOf(hottest)), 'end');
   if(fin && fin!==hottest) marker(fin, T('tr_final')(fmtA(anomalyOf(fin))), 'end');
 
   keys.forEach(c=>{
@@ -1639,9 +1638,10 @@ function standingsLine(){
   rows.sort((a,b)=>(b.score??-99)-(a.score??-99));
   const top=rows[0]; if(top.score==null) return null;
   const nm=HOST_NAME[isES()?'es':'en'][top.code], val=fmtA(top.score);
+  const second=rows[1], nm2=HOST_NAME[isES()?'es':'en'][second.code];
   return isES()
-    ? `${nm} ganó la Copa Caliente: terminó ${val} por encima de la normal de 1961–1990 de sus ciudades sede, la anomalía más alta de las tres anfitrionas.`
-    : `${nm} won the Copa Caliente, finishing ${val} above its host cities’ own 1961–1990 normal, the hottest of the three host nations.`;
+    ? `${nm} terminó en primer lugar, con ${val} sobre la normal de 1961–1990 de sus ciudades sede, pero con solo ${top.n} partidos, así que su ventaja sobre ${nm2} (${fmtA(second.score)}) no es segura.`
+    : `${nm} finished first, ${val} above its host cities’ own 1961–1990 normal, but over only ${top.n} matches, so its lead over ${nm2} (${fmtA(second.score)}) isn’t certain.`;
 }
 function pressText(){
   const lead = standingsLine() || goldenLine();

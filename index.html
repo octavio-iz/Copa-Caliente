@@ -316,6 +316,9 @@
   .fhead .units{flex:none;}
   .fwin{font-size:15px;color:var(--ink);margin:0 0 12px;max-width:72ch;}
   .rangebar{position:relative;height:28px;margin:8px 4px 6px;}
+  .rangebar::before{content:'';position:absolute;inset:-9px 0 -7px;} /* 44px tall tap area */
+  .rangebar .rb-dot.sel{outline:2.5px solid var(--ink);outline-offset:1px;opacity:1;z-index:2;}
+  .ncard .readout{font-size:13px;margin:10px 0 8px;}
   .rangebar .rb-zero{position:absolute;top:-2px;bottom:-4px;width:1px;background:var(--ink);opacity:.7;}
   .rangebar .rb-ci{position:absolute;bottom:0;height:7px;background:var(--ink);opacity:.28;border-radius:4px;}
   .rangebar .rb-pre{position:absolute;bottom:.5px;width:7px;height:7px;margin-left:-3.5px;background:var(--surface);border:1.5px solid var(--ink);transform:rotate(45deg);}
@@ -421,7 +424,8 @@
       <div class="controls"><label class="f"><span data-i18n="find_team">Find your team</span><input type="search" id="teamq" list="teamlist" autocomplete="off" oninput="findTeam(this.value)"></label><datalist id="teamlist"></datalist></div>
       <div class="ex" id="ex-caps" tabindex="0" role="group"></div>
       <p class="readout" id="ro-caps" aria-live="polite"></p>
-      <div class="legend"><span><span class="sw" style="background:var(--vhot)"></span><span data-i18n="w_lg_above">capital above its own normal</span></span><span><span class="sw" style="background:var(--cold)"></span><span data-i18n="w_lg_below">below</span></span></div>
+      <ul class="key" id="capskey" style="margin-top:10px"></ul>
+      <p class="cap" id="capsround"></p>
       <p class="cap"><a href="#h-world" onclick="setTab('world')" data-i18n="caps_link">See all 48 teams in the World Table</a></p>
     </div>
   </section>
@@ -436,6 +440,7 @@
         <span class="matchday" id="matchday"></span>
       </div>
       <div id="map"></div>
+      <ul class="key" id="mapkey" style="margin-top:10px"></ul>
       <div class="legend" id="legend"></div>
       <div class="citycard" id="citycard"></div>
     </div>
@@ -693,7 +698,7 @@ function downloadCSV(){
 
 function teamStats(code){
   const ss = (TEAM_SAMPLES[code]||[]).filter(s=>s.temp!=null && capBaseFor(code,s.date)!=null).map(s=>({date:s.date, a:r1(s.temp - capBaseFor(code,s.date))}));
-  if(ss.length) return {mode:'final', a:r1(ss.reduce((x,s)=>x+s.a,0)/ss.length), n:ss.length};
+  if(ss.length) return {mode:'final', a:r1(ss.reduce((x,s)=>x+s.a,0)/ss.length), raw:ss.reduce((x,s)=>x+s.a,0)/ss.length, n:ss.length};
   return {mode:'none', a:null, n:0};
 }
 function capAnomOn(code,date){
@@ -892,7 +897,9 @@ const I18N = {
 en:{
   noac_on:(k,n)=>`Without ${k} matches in Atlanta, Dallas and Houston: ${n} matches count.`,
   fin_lead_ac:(a,n)=>`${a} of ${n} World Cup matches outside air-conditioned stadiums ran hotter than their host city's 1961–1990 normal.`,
+  caps_round:(names)=>`Averages are rounded to 0.1°C before counting, so ${names} counts as normal, not above.`,
   caps_line:(a,n,e,en,o,on)=>`${a} of ${n} team capitals ran hotter than normal on match days: ${e} of ${en} in Europe, ${o} of ${on} elsewhere.`,
+  host_aria:(c)=>`${c}: every match by difference from normal. Use the arrow keys to move between matches.`,
   ci_l:(a,b)=>`likely average ${a} to ${b}`, sample:(c,m)=>`${c} cities, ${m} matches`,
   fix_n:(a,b)=>`${a} of ${b} matches`,
   skip:'Skip to results',
@@ -962,7 +969,7 @@ en:{
   press_h:'For writers & press', press_note:'highlight, copy, paste — or use the button', press_copy:'Copy for your post',
   wx_byday:'By matchday', wx_cap:'Capital:', wx_day:'matchday', wx_days:'matchdays', wx_fc:'* forecast', wx_none:'No matchdays sampled yet.',
   map_h:'The grounds', map_note:'tap a city for its fixtures',
-  lg_below:'below normal', lg_near:'near normal', lg_size:'dot size = matches hosted',
+  lg_less:'or less', lg_more:'or more', lg_near:'near normal', lg_size:'dot size = matches hosted',
   fx_h:'Fixtures & heat', 
   trend_h:'Tournament trend', trend_note:'Every match as a dot, with each host nation\'s running average. Lines are dashed after a host\'s last match.', trend_run:'running average', trend_done:'after its last match', trend_empty:'No matches played yet — the trend builds as games finish.',
   st_final:'final', capitals:'capitals',
@@ -1056,8 +1063,6 @@ en:{
   trend_aria:'Every match by date and difference from normal, with each host nation’s running average. Use the arrow keys to move between matches.',
   w_aria:"Competing nations' capitals placed by heat anomaly against their own 1961–1990 normals",
   w_normal_lbl:'1961–90 NORMAL',
-  w_lg_above:'capital above its own normal',
-  w_lg_below:'below',
   ft_credit:'Made by Octavio Izaurralde',
   ft_repo:'Code and data on GitHub',
   ft_csv:'Download the match table (CSV)'
@@ -1065,7 +1070,9 @@ en:{
 es:{
   noac_on:(k,n)=>`Sin ${k} partidos en Atlanta, Dallas y Houston: cuentan ${n} partidos.`,
   fin_lead_ac:(a,n)=>`${a} de ${n} partidos del Mundial fuera de estadios con aire acondicionado fueron más calurosos que la normal 1961–1990 de su ciudad sede.`,
+  caps_round:(names)=>`Los promedios se redondean a 0.1 °C antes de contar, así que ${names} cuenta como normal, no por encima.`,
   caps_line:(a,n,e,en,o,on)=>`${a} de ${n} capitales estuvieron por encima de lo normal en los días de partido: ${e} de ${en} en Europa y ${o} de ${on} en el resto del mundo.`,
+  host_aria:(c)=>`${c}: cada partido según su diferencia con lo normal. Usa las flechas para pasar de un partido a otro.`,
   ci_l:(a,b)=>`promedio probable: ${a} a ${b}`, sample:(c,m)=>`${c} ciudades, ${m} partidos`,
   fix_n:(a,b)=>`${a} de ${b} partidos`,
   skip:'Ir a los resultados',
@@ -1135,7 +1142,7 @@ es:{
   press_h:'Para prensa', press_note:'resalta, copia y pega — o usa el botón', press_copy:'Copiar para tu publicación',
   wx_byday:'Por jornada', wx_cap:'Capital:', wx_day:'jornada', wx_days:'jornadas', wx_fc:'* pronóstico', wx_none:'Aún sin jornadas registradas.',
   map_h:'Las sedes', map_note:'toca una ciudad para ver sus partidos',
-  lg_below:'bajo lo normal', lg_near:'cerca de lo normal', lg_size:'tamaño del punto = partidos como sede',
+  lg_less:'o menos', lg_more:'o más', lg_near:'cerca de lo normal', lg_size:'tamaño del punto = partidos como sede',
   fx_h:'Partidos y calor', 
   trend_h:'Tendencia del torneo', trend_note:'Cada partido es un punto; las líneas son la media acumulada de cada anfitrión y pasan a ser discontinuas tras su último partido.', trend_run:'media acumulada', trend_done:'tras su último partido', trend_empty:'Aún sin partidos jugados — la tendencia se construye al terminar los juegos.',
   st_final:'final', capitals:'capitales',
@@ -1229,8 +1236,6 @@ es:{
   trend_aria:'Cada partido por fecha y diferencia con lo normal, con la media acumulada de cada anfitrión. Usa las flechas para pasar de un partido a otro.',
   w_aria:'Capitales de las selecciones según su anomalía de calor frente a sus propias normales de 1961–1990',
   w_normal_lbl:'NORMAL 1961–90',
-  w_lg_above:'capital sobre su propia normal',
-  w_lg_below:'debajo',
   ft_credit:'Hecho por Octavio Izaurralde',
   ft_repo:'Código y datos en GitHub',
   ft_csv:'Descargar la tabla de partidos (CSV)'
@@ -1286,7 +1291,7 @@ function countryRow(code, everything){
   const played = MATCHES.filter(m => CITIES[m.city].country===code && (everything ? isPlayed(m) : counts(m)))
     .sort((a,b)=> dOf(a)-dOf(b));
   const all = played.map(anomalyOf), n = all.length;
-  return {code, n, all, score: n ? r1(all.reduce((s,a)=>s+a,0)/n) : null, form: all.slice(-5), nCities:new Set(played.map(m=>m.city)).size};
+  return {code, n, all, ms:played, score: n ? r1(all.reduce((s,a)=>s+a,0)/n) : null, form: all.slice(-5), nCities:new Set(played.map(m=>m.city)).size};
 }
 // How sure is each average? Resample whole five-day blocks (neighboring days share weather)
 // 10,000 times with a fixed seed, and keep the middle 95% of the averages.
@@ -1331,6 +1336,14 @@ function thermColor(a){
   if(a<2.5) return v('--hot'); if(a<3.5) return v('--vhot'); return v('--xhot');
 }
 const v = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+// The key for the seven colors of thermColor(). Scores are rounded to 0.1°C, so each range ends where the next begins.
+function colorKey(){
+  const n = x => (x>0?'+':'−')+Math.abs(conv(x)).toFixed(1);
+  const range = (a,b) => `${n(a)}° ${T('lg_to')} ${n(b)}°`;
+  return [[-1.5,`${n(-1.5)}° ${T('lg_less')}`],[-.4,range(-1.4,-.4)],[0,T('lg_near')],[.4,range(.4,1.4)],[1.5,range(1.5,2.4)],[2.5,range(2.5,3.4)],[3.5,`${n(3.5)}° ${T('lg_more')}`]]
+    .map(([a,t])=>`<li><i class="${pale(a)?'edge':''}" style="background:${thermColor(a)}"></i>${t}</li>`).join('');
+}
 
 function renderMasthead(){
   const md = document.getElementById('matchday');
@@ -1394,9 +1407,10 @@ function renderRecord(){
 function rangeBar(r, ci){
   if(!r.n) return '';
   const MIN=-6, MAX=13, pc = x => ((Math.max(MIN,Math.min(MAX,x))-MIN)/(MAX-MIN)*100).toFixed(2)+'%';
-  const dots = r.all.map(a=>`<span class="rb-dot" style="left:${pc(a)};background:${thermColor(a)};${pale(a)?'box-shadow:inset 0 0 0 1px var(--edge)':''}"></span>`).join('');
+  const ms = [...r.ms].sort((a,b)=>anomalyOf(a)-anomalyOf(b)||a.id-b.id);
+  const dots = ms.map(m=>[m.id,anomalyOf(m)]).map(([id,a])=>`<span class="rb-dot" data-k="${id}" style="left:${pc(a)};background:${thermColor(a)};${pale(a)?'box-shadow:inset 0 0 0 1px var(--edge)':''}"></span>`).join('');
   const pre = preVal(r.code);
-  return `<div class="rangebar" aria-hidden="true"><span class="rb-ci" style="left:${pc(ci[0])};width:calc(${pc(ci[1])} - ${pc(ci[0])})"></span><span class="rb-zero" style="left:${pc(0)}"></span>${dots}${pre==null?'':`<span class="rb-pre" style="left:${pc(pre)}"></span>`}<span class="rb-mean" style="left:${pc(r.score)}"></span></div>`;
+  return `<div class="rangebar ex" id="ex-host${r.code}" tabindex="0" role="group"><span class="rb-ci" style="left:${pc(ci[0])};width:calc(${pc(ci[1])} - ${pc(ci[0])})"></span><span class="rb-zero" style="left:${pc(0)}"></span>${dots}${pre==null?'':`<span class="rb-pre" style="left:${pc(pre)}"></span>`}<span class="rb-mean" style="left:${pc(r.score)}"></span></div><p class="readout" id="ro-host${r.code}" aria-live="polite"></p>`;
 }
 function renderTable(){
   const rows = ['USA','MEX','CAN'].map(c=>countryRow(c));
@@ -1430,6 +1444,10 @@ function renderTable(){
       <div class="cities">${cityLine}</div>
     </div>`;
   }).join('');
+  rows.filter(r=>r.n).forEach(r=>{
+    exBind('host'+r.code);
+    exMount('host'+r.code, matchItems([...r.ms].sort((a,b)=>anomalyOf(a)-anomalyOf(b)||a.id-b.id)), i=>matchReadout(i.m), T('host_aria')(nName(r.code)));
+  });
   const bits = [];
   if(!anyPlayed) bits.push(T(dataSource==='loading' ? 't_loading' : 't_none'));
   bits.push(`<span class="zonekey"><span class="sq" style="background:var(--vhot)"></span>${T('t_heat')}</span>`);
@@ -1440,13 +1458,10 @@ function renderTable(){
 }
 
 function renderLegend(){
-  const t1 = state.unit==='C' ? '+1' : '+1.8', t3 = state.unit==='C' ? '+3' : '+5.4';
-  document.getElementById('legend').innerHTML =
-    `<span><span class="sw" style="background:${v('--cold')}"></span>${T('lg_below')}</span>
-     <span><span class="sw" style="background:${v('--neutral')}"></span>${T('lg_near')}</span>
-     <span><span class="sw" style="background:${v('--hot')}"></span>${t1}° ${T('lg_to')} ${t3}°</span>
-     <span><span class="sw" style="background:${v('--xhot')}"></span>${t3}°+</span>
-     <span><svg width="14" height="14" style="vertical-align:-2px;margin-right:5px" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="${v('--ink')}" stroke-width="1.2" stroke-dasharray="2.5 2"/></svg>${T('lg_roof')}</span>
+  byId('mapkey').innerHTML = byId('capskey').innerHTML = colorKey();
+  byId('legend').innerHTML =
+    `<span><svg width="14" height="14" style="vertical-align:-2px;margin-right:5px" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="${v('--ink')}" stroke-width="1.2" stroke-dasharray="2.5 2"/></svg>${T('lg_roof')}</span>
+     <span><svg width="14" height="14" style="vertical-align:-2px;margin-right:5px" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="${v('--ink')}" stroke-width="1.2"/></svg>${T('roof_closed')}</span>
      <span>${T('lg_size')}</span>`;
 }
 
@@ -1468,7 +1483,7 @@ function exShow(id, key){
   const mark = box.querySelector(`[data-k="${key}"]`); if(mark) mark.classList.add('sel');
   out.innerHTML = ex.text(ex.items[i]);
 }
-['strip','heat','trend','caps'].forEach(id=>{
+function exBind(id){
   const box = byId('ex-'+id);
   const nearest = (e, max) => {
     let best = null, bd = max;
@@ -1491,7 +1506,8 @@ function exShow(id, key){
     else if(e.key==='Escape'){ exShow(id, null); return; }
     if(j!=null){ e.preventDefault(); exShow(id, ex.items[j].key); }
   });
-});
+}
+['strip','heat','trend','caps'].forEach(exBind);
 function matchReadout(m){
   return `<b>${matchLabel(m)}</b> · ${dfmt(m.date)} · ${cName(m.city)}${roofTag(m.city)}<br>${T('high')} ${fmtT(m.gameday)} · <b>${fmtA(anomalyOf(m))}</b> ${T('hot_anom')} · ${T('feels')} ${fmtT(m.feels)}`;
 }
@@ -1692,9 +1708,7 @@ function renderFinal(){
   byId('ex-strip').innerHTML = [...MATCHES].sort(byDate).map(m=>{ const a = anomalyOf(m);
     return `<span data-k="${m.id}" class="${pale(a)?'edge':''}${counts(m)?'':' out'}" style="background:${thermColor(a)}"></span>`; }).join('');
   exMount('strip', matchItems([...MATCHES].sort(byDate)), i=>matchReadout(i.m), T('strip_aria'));
-  const n = x => (x>0?'+':'−')+Math.abs(conv(x)).toFixed(1)+'°';
-  byId('stripkey').innerHTML = [[-2,`≤ ${n(-1.5)}`],[-1,`≤ ${n(-.4)}`],[0,`± ${conv(.3).toFixed(1)}°`],[1,`≥ ${n(.4)}`],[2,`≥ ${n(1.5)}`],[3,`≥ ${n(2.5)}`],[4,`≥ ${n(3.5)}`]]
-    .map(([a,t])=>`<li><i class="${pale(a)?'edge':''}" style="background:${thermColor(a)}"></i>${t}</li>`).join('');
+  byId('stripkey').innerHTML = colorKey();
   byId('finbot').innerHTML =
     `<p class="fwin" style="margin-top:14px">${T('fin_win2')(nName(top.code), fmtA(top.score), top.n, nName(second.code), fmtA(second.score))}</p>` +
     `<ul class="fnums">
@@ -1714,11 +1728,17 @@ function renderHot10(){
 }
 
 /* ---- Back home: the 48 capitals ---- */
+// Capitals a hair above normal that round to 0.0, e.g. "Buenos Aires (+0.04°C)"
+function roundedOut(rows){
+  const near = rows.filter(r=>r.a<=0 && r.raw>0).map(r=>`${capName(r.code)} (+${r.raw.toFixed(2)}°C)`);
+  return near.length ? T('caps_round')(near.join(', ')) : '';
+}
 function worldRows(){ return Object.keys(TEAMS).map(c=>({code:c, ...teamStats(c)})).filter(r=>r.a!=null).sort((a,b)=>b.a-a.a); }
 function renderCaps(){
   const el = byId('ex-caps'), rows = worldRows(), W = el.clientWidth;
   const cc = capitalsCount();
   byId('capsline').innerHTML = rows.length ? T('caps_line')(cc.above, cc.n, cc.euUp, cc.eu, cc.above-cc.euUp, cc.n-cc.eu) : T(dataSource==='loading'?'t_loading':'t_none');
+  byId('capsround').textContent = roundedOut(rows);
   if(!rows.length){ el.innerHTML=''; exMount('caps',[],()=>'',T('caps_aria')); return; }
   if(!W) return;
   const R = W<500 ? 5 : 6.5, pad = 16, MIN = Math.min(-4, Math.floor(rows[rows.length-1].a)-.5), MAX = Math.max(6, Math.ceil(rows[0].a)+.5);
@@ -1742,7 +1762,7 @@ function renderCaps(){
 
 function renderWorldTable(){
   const rows = worldRows(), above = rows.filter(r=>r.a>0).length;
-  byId('wcount').innerHTML = rows.length ? T('w_count')(above, rows.length) : T(dataSource==='loading' ? 't_loading' : 't_none');
+  byId('wcount').innerHTML = rows.length ? T('w_count')(above, rows.length) + `<span class="cap" style="display:block;font-weight:400;text-transform:none;letter-spacing:0">${roundedOut(rows)}</span>` : T(dataSource==='loading' ? 't_loading' : 't_none');
   const row = (r) => {
     const open = r.code===state.worldExp;
     return `<button type="button" class="wrow${open?' open':''}" id="wr-${r.code}" aria-expanded="${open}" aria-controls="wx-${r.code}" onclick="toggleWorldRow('${r.code}')"><span class="wpos">${rows.indexOf(r)+1}</span><span class="code3">${r.code}</span>

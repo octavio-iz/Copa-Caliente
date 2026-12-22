@@ -1,5 +1,69 @@
 [
   {
+    "date": "Jul 27, 2026",
+    "outlet": "Climate Central",
+    "title": "How climate change shaped the 2026 World Cup",
+    "url": "https://www.climatecentral.org/climate-shift-index-alert/world-cup-and-climate-change",
+    "summary": "Post-tournament analysis: 58 of 104 matches were played in cities with highs above 28°C.",
+    "summary_es": "Análisis posterior al torneo: 58 de 104 partidos se jugaron en ciudades con máximas sobre 28 °C."
+  },
+  {
+    "date": "Jul 23, 2026",
+    "outlet": "The Nation (Covering Climate Now)",
+    "title": "World Cup Hydration Breaks Were Not About Commercials",
+    "url": "https://www.thenation.com/article/environment/world-cup-hydration-breaks-were-not-about-commercials/",
+    "summary": "Argues the mid-half breaks were a heat-safety measure, and that few broadcasters linked them to climate change.",
+    "summary_es": "Sostiene que las pausas a mitad de tiempo fueron por seguridad ante el calor, y que pocas cadenas las vincularon al cambio climático."
+  },
+  {
+    "date": "Jul 17, 2026",
+    "outlet": "Eco-Business",
+    "title": "World Cup’s ‘hottest’ edition to end with heat, haze hanging over Spain-Argentina final",
+    "url": "https://www.eco-business.com/news/world-cups-hottest-edition-to-end-with-heat-haze-hanging-over-spain-argentina-final/",
+    "summary": "Before the final: dangerous heat at more than a quarter of matches, plus wildfire smoke near MetLife Stadium.",
+    "summary_es": "Antes de la final: calor peligroso en más de una cuarta parte de los partidos y humo de incendios cerca del MetLife Stadium."
+  },
+  {
+    "date": "Jul 2, 2026",
+    "outlet": "Al Jazeera",
+    "title": "How the North American heatwave could impact the FIFA World Cup",
+    "url": "https://www.aljazeera.com/news/2026/7/2/how-the-north-american-heatwave-could-impact-the-fifa-world-cup",
+    "summary": "A heat dome hits host cities as the knockout rounds begin.",
+    "summary_es": "Una cúpula de calor golpea a las ciudades sede al comenzar las eliminatorias."
+  },
+  {
+    "date": "Jul 1, 2026",
+    "outlet": "NPR",
+    "title": "World Cup's knockout rounds collide with a massive heat wave",
+    "url": "https://www.npr.org/2026/07/01/nx-s1-5875173/world-cup-heat-wave-dome-philadelphia",
+    "summary": "Triple-digit heat across the eastern U.S. raises risks at outdoor matches, especially in Philadelphia.",
+    "summary_es": "Calor de más de 37 °C en el este de EE. UU. eleva los riesgos en partidos al aire libre, sobre todo en Filadelfia."
+  },
+  {
+    "date": "Jul 1, 2026",
+    "outlet": "Euronews",
+    "title": "World Cup 2026: Is heat the tournament's 'hidden opponent'?",
+    "url": "https://www.euronews.com/2026/07/01/world-cup-2026-is-heat-the-tournaments-hidden-opponent",
+    "summary": "Some teams faced far more heat exposure than others, per a Climate Central analysis.",
+    "summary_es": "Algunas selecciones enfrentaron mucho más calor que otras, según un análisis de Climate Central."
+  },
+  {
+    "date": "Jul 2026",
+    "outlet": "Al Majalla",
+    "title": "Firing up: the effects of heat on the body at the 2026 World Cup",
+    "url": "https://en.majalla.com/node/332012",
+    "summary": "How heat and humidity strain players’ bodies and decisions, and what football may need to change.",
+    "summary_es": "Cómo el calor y la humedad afectan el cuerpo y las decisiones de los jugadores, y qué podría cambiar el fútbol."
+  },
+  {
+    "date": "Jun 18, 2026",
+    "outlet": "Sky Sports",
+    "title": "World Cup 2026: Who has coped best with conditions?",
+    "url": "https://www.skysports.com/football/news/12098/13554968/who-has-coped-best-with-world-cup-conditions-michael-olise-stands-out-for-france-as-england-benefit-from-air-conditioning-between-the-lines",
+    "summary": "Tracking data from the first group games: players ran less as temperatures rose.",
+    "summary_es": "Datos de los primeros partidos de grupos: los jugadores corrieron menos al subir la temperatura."
+  },
+  {
     "date": "Jun 13, 2026",
     "outlet": "AccuWeather",
     "title": "World Cup 2026 weather updates: forecasts for key matches, stadium conditions and fan impacts",
@@ -36,16 +100,32 @@
     "url": "https://planetsoccer.substack.com/p/the-world-cup-faces-its-toughest"
   },
   {
-    "date": "Jun 2026",
-    "outlet": "Climate Central",
-    "title": "2026 World Cup: climate change boosts performance-impairing heat at nearly every match",
-    "url": "https://www.climatecentral.org/climate-matters/world-cup-matches"
-  },
-  {
     "date": "Jun 8, 2026",
     "outlet": "Al Jazeera",
     "title": "How extreme weather and heat could affect players at World Cup 2026",
     "url": "https://www.aljazeera.com/sports/2026/6/8/how-extreme-weather-and-heat-could-affect-players-at-world-cup-2026"
+  },
+  {
+    "date": "Jun 4, 2026",
+    "outlet": "NPR",
+    "title": "These World Cup games are most at risk for dangerously hot weather",
+    "url": "https://www.npr.org/2026/06/04/nx-s1-5742519/world-cup-fifa-hot-weather-risk-climate-miami",
+    "summary": "A WBGT analysis put 39 of 104 matches at high risk of dangerous heat.",
+    "summary_es": "Un análisis con WBGT situó 39 de 104 partidos en alto riesgo de calor peligroso."
+  },
+  {
+    "date": "Jun 2026",
+    "outlet": "Scientific American",
+    "title": "The World Cup is battling extreme heat. Which cooling methods really work?",
+    "url": "https://www.scientificamerican.com/article/world-cup-is-battling-extreme-heat-which-cooling-methods-really-work/",
+    "summary": "Physiologists on hydration breaks, ice vests and acclimatization.",
+    "summary_es": "Fisiólogos opinan sobre pausas de hidratación, chalecos de hielo y aclimatación."
+  },
+  {
+    "date": "Jun 2026",
+    "outlet": "Climate Central",
+    "title": "2026 World Cup: climate change boosts performance-impairing heat at nearly every match",
+    "url": "https://www.climatecentral.org/climate-matters/world-cup-matches"
   },
   {
     "date": "Jun 2026",
@@ -64,6 +144,14 @@
     "outlet": "Inside Climate News",
     "title": "The 2026 World Cup Will Feature a Villainous Player: Extreme Heat",
     "url": "https://insideclimatenews.org/news/30052026/fifa-world-cup-extreme-heat/"
+  },
+  {
+    "date": "May 14, 2026",
+    "outlet": "World Weather Attribution",
+    "title": "Climate Change Big Player at FIFA World Cup 2026",
+    "url": "https://www.worldweatherattribution.org/climate-change-big-player-at-fifa-world-cup-2026/",
+    "summary": "Attribution study of heat stress (WBGT) at the 16 stadiums since the 1994 World Cup.",
+    "summary_es": "Estudio de atribución del estrés térmico (WBGT) en los 16 estadios desde el Mundial de 1994."
   },
   {
     "date": "May 2026",

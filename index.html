@@ -384,7 +384,7 @@
 
   <section aria-labelledby="h-news">
     <div class="shead"><h2 id="h-news" data-i18n="news_h">Reading list</h2><span class="note" data-i18n="news_note">curated by hand · links open the original article</span></div>
-    <p class="kicker" data-i18n="news_kicker">Reporting and research on heat, climate and this World Cup, collected by hand during the tournament.</p>
+    <p class="kicker" data-i18n="news_kicker">Reporting and research on heat, climate and this World Cup, from before the opening match to two weeks after the final.</p>
     <div class="news" id="news"></div>
   </section>
 
@@ -631,7 +631,7 @@ function renderNews(){
   document.getElementById('news').innerHTML = NEWS.map(n=>
     `<div class="nrow"><div class="nd">${esc(n.date)}</div>
       <div><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>
-      <div class="no">${esc(n.outlet)}</div></div></div>`).join('');
+      <div class="no">${esc(n.outlet)}${(()=>{ const t = state.lang==='es' ? (n.summary_es||n.summary) : n.summary; return t ? ' · '+esc(t) : ''; })()}</div></div></div>`).join('');
 }
 const TABS = ['host','world','news','about'];
 function setTab(t, focus){
@@ -828,7 +828,7 @@ en:{
   nation_USA:'USA', nation_MEX:'Mexico', nation_CAN:'Canada',
   tab_news:'Reading list',
   news_h:'Reading list',
-  news_kicker:'Reporting and research on heat, climate and this World Cup, collected by hand during the tournament.',
+  news_kicker:'Reporting and research on heat, climate and this World Cup, from before the opening match to two weeks after the final.',
   table_note:'avg anomaly per match · all scored matches',
   rec_sub:'single highest gameday anomaly of the tournament',
   map_cap:'City heat, not pitch conditions — several venues are roofed and climate-controlled.',
@@ -938,7 +938,7 @@ es:{
   nation_USA:'EE. UU.', nation_MEX:'México', nation_CAN:'Canadá',
   tab_news:'Lecturas',
   news_h:'Lecturas',
-  news_kicker:'Reportajes e investigación sobre calor, clima y este Mundial, reunidos a mano durante el torneo.',
+  news_kicker:'Reportajes e investigación sobre calor, clima y este Mundial, desde antes del partido inaugural hasta dos semanas después de la final.',
   table_note:'anomalía media por partido · todos los partidos puntuados',
   rec_sub:'la mayor anomalía de un solo partido en todo el torneo',
   map_cap:'Calor de la ciudad, no de la cancha — varios estadios son techados y climatizados.',

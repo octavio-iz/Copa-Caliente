@@ -2,6 +2,8 @@
 
 The 2026 FIFA World Cup (June 11 – July 19, 2026), scored by heat. A bilingual (English and Spanish) dashboard that rates all 104 matches by how much hotter the host city's gameday high was than its own 1961–1990 normal, then ranks the three host nations (USA, Mexico and Canada, 16 host cities) by their average per match. A cup nobody wants to win.
 
+[![The live dashboard: the Copa Caliente title, the final heat strip of all 104 matches, and the three hosts' results](docs/screenshot.jpg)](https://octavio-iz.github.io/Copa-Caliente/)
+
 This is the final record of the tournament. The numbers change only when an error is corrected.
 
 **Corrected December 22, 2026.** Two errors, both fixed:

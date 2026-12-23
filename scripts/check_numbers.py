@@ -45,7 +45,7 @@ def main():
 
     scores = [a for values in hosts.values() for a in values]
     above = sum(a > 0 for a in scores)
-    # Rounded to 0.1 first, as on the page: Buenos Aires averages +0.04, shown as 0.0.
+    # Rounded to 0.1 first, as on the page: Tokyo averages +0.03, shown as 0.0.
     capitals_above = sum(round(mean(list(days.values())), 1) > 0 for days in capital_days.values())
     averages = {code: signed(mean(values)) for code, values in hosts.items()}
     print(f"{above} of {len(scores)} matches above normal, average {signed(mean(scores))}")

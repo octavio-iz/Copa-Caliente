@@ -358,7 +358,7 @@
     <p class="standfirst" data-i18n="standfirst">Three host nations. A cup no one wants to win. Each match gets a temperature score, based on how much hotter the host city's game day high was than its 1961–1990 normal. Scores are averaged by match, so hosting more games gives no advantage.</p>
   </header>
 
-  <noscript><p class="fwin" style="margin-top:20px">60 of 104 World Cup matches ran hotter than their host city's 1961–1990 normal. Canada finished highest of the three hosts at +1.5°C per match, over only 13 matches, ahead of Mexico (+0.6°C) and the USA (+0.5°C). The charts need JavaScript. / 60 de 104 partidos del Mundial fueron más calurosos que la normal 1961–1990 de su ciudad sede. Los gráficos necesitan JavaScript.</p></noscript>
+  <noscript><p class="fwin" style="margin-top:20px">60 of 104 World Cup matches ran hotter than their host city's 1961–1990 normal. Canada finished highest of the three hosts at +1.5°C per match, ahead of Mexico (+0.6°C) and the USA (+0.5°C), but their likely ranges overlap, so the order could be chance. The charts need JavaScript. / 60 de 104 partidos del Mundial fueron más calurosos que la normal 1961–1990 de su ciudad sede. Los gráficos necesitan JavaScript.</p></noscript>
 
   <div class="tabrow">
     <nav class="tabs" role="tablist" aria-label="Dashboard sections" id="tablist">
@@ -897,7 +897,7 @@ const I18N = {
 en:{
   noac_on:(k,n)=>`Without ${k} matches in Atlanta, Dallas and Houston: ${n} matches count.`,
   fin_lead_ac:(a,n)=>`${a} of ${n} World Cup matches outside air-conditioned stadiums ran hotter than their host city's 1961–1990 normal.`,
-  caps_round:(names)=>`Averages are rounded to 0.1°C before counting, so ${names} counts as normal, not above.`,
+  caps_round:(names,many)=>`Averages are rounded to 0.1°C before counting, so ${names} ${many?'count':'counts'} as normal, not above.`,
   caps_line:(a,n,e,en,o,on)=>`${a} of ${n} team capitals ran hotter than normal on match days: ${e} of ${en} in Europe, ${o} of ${on} elsewhere.`,
   host_aria:(c)=>`${c}: every match by difference from normal. Use the arrow keys to move between matches.`,
   ci_l:(a,b)=>`likely average ${a} to ${b}`, sample:(c,m)=>`${c} cities, ${m} matches`,
@@ -1028,7 +1028,7 @@ en:{
   fin_lead:(a,n)=>`${a} of ${n} World Cup matches ran hotter than their host city's 1961–1990 normal.`,
   fin_strip:'All 104 matches, by date. Red ran hotter than normal, blue cooler.',
   fin_first:'Jun 11 · opener', fin_last:'Jul 19 · final',
-  fin_win2:(n,v,k,m2,v2)=>`${n} finished hottest of the three hosts at ${v} per match, but over only ${k} matches, so its lead over ${m2} (${v2}) is less certain than the gap suggests.`,
+  fin_win2:(n,v,k,m2,v2)=>`${n} finished hottest of the three hosts at ${v} per match over ${k} matches, ahead of ${m2} (${v2}). But the hosts' likely ranges overlap, so the order could be chance.`,
   fin_caps:(a,b)=>`team capitals hotter than normal on their match days`,
   fin_caps_b:(a,b)=>`${a} / ${b}`,
   map_show:'Show the map of the 16 host cities', units_aria:'Temperature units',
@@ -1070,7 +1070,7 @@ en:{
 es:{
   noac_on:(k,n)=>`Sin ${k} partidos en Atlanta, Dallas y Houston: cuentan ${n} partidos.`,
   fin_lead_ac:(a,n)=>`${a} de ${n} partidos del Mundial fuera de estadios con aire acondicionado fueron más calurosos que la normal 1961–1990 de su ciudad sede.`,
-  caps_round:(names)=>`Los promedios se redondean a 0.1 °C antes de contar, así que ${names} cuenta como normal, no por encima.`,
+  caps_round:(names,many)=>`Los promedios se redondean a 0.1 °C antes de contar, así que ${names} ${many?'cuentan':'cuenta'} como normal, no por encima.`,
   caps_line:(a,n,e,en,o,on)=>`${a} de ${n} capitales estuvieron por encima de lo normal en los días de partido: ${e} de ${en} en Europa y ${o} de ${on} en el resto del mundo.`,
   host_aria:(c)=>`${c}: cada partido según su diferencia con lo normal. Usa las flechas para pasar de un partido a otro.`,
   ci_l:(a,b)=>`promedio probable: ${a} a ${b}`, sample:(c,m)=>`${c} ciudades, ${m} partidos`,
@@ -1201,7 +1201,7 @@ es:{
   fin_lead:(a,n)=>`${a} de ${n} partidos del Mundial fueron más calurosos que la normal 1961–1990 de su ciudad sede.`,
   fin_strip:'Los 104 partidos, por fecha. Rojo: más calor que lo normal. Azul: menos.',
   fin_first:'11 jun · inauguración', fin_last:'19 jul · final',
-  fin_win2:(n,v,k,m2,v2)=>`${n} terminó como la anfitriona más calurosa, con ${v} por partido, pero en solo ${k} partidos, así que su ventaja sobre ${m2} (${v2}) es menos segura de lo que parece.`,
+  fin_win2:(n,v,k,m2,v2)=>`${n} fue la anfitriona más calurosa, con ${v} por partido en ${k} partidos, por delante de ${m2} (${v2}). Pero los rangos probables de las anfitrionas se superponen, así que el orden podría deberse al azar.`,
   fin_caps:(a,b)=>`capitales de las selecciones más calurosas que lo normal en sus días de partido`,
   fin_caps_b:(a,b)=>`${a} / ${b}`,
   map_show:'Ver el mapa de las 16 ciudades sede', units_aria:'Unidades de temperatura',
@@ -1731,7 +1731,7 @@ function renderHot10(){
 // Capitals a hair above normal that round to 0.0, e.g. "Buenos Aires (+0.04°C)"
 function roundedOut(rows){
   const near = rows.filter(r=>r.a<=0 && r.raw>0).map(r=>`${capName(r.code)} (+${r.raw.toFixed(2)}°C)`);
-  return near.length ? T('caps_round')(near.join(', ')) : '';
+  return near.length ? T('caps_round')(near.join(state.lang==='es'?' y ':' and '), near.length>1) : '';
 }
 function worldRows(){ return Object.keys(TEAMS).map(c=>({code:c, ...teamStats(c)})).filter(r=>r.a!=null).sort((a,b)=>b.a-a.a); }
 function renderCaps(){
@@ -1876,8 +1876,8 @@ function standingsLine(){
   const nm=HOST_NAME[isES()?'es':'en'][top.code], val=fmtA(top.score);
   const second=rows[1], nm2=HOST_NAME[isES()?'es':'en'][second.code];
   return isES()
-    ? `${nm} terminó en primer lugar, con ${val} sobre la normal de 1961–1990 de sus ciudades sede, pero con solo ${top.n} partidos, así que su ventaja sobre ${nm2} (${fmtA(second.score)}) no es segura.`
-    : `${nm} finished first, ${val} above its host cities’ own 1961–1990 normal, but over only ${top.n} matches, so its lead over ${nm2} (${fmtA(second.score)}) isn’t certain.`;
+    ? `${nm} terminó en primer lugar, con ${val} sobre la normal de 1961–1990 de sus ciudades sede, por delante de ${nm2} (${fmtA(second.score)}). Los rangos probables de las tres anfitrionas se superponen, así que el orden podría deberse al azar.`
+    : `${nm} finished first, ${val} above its host cities’ own 1961–1990 normal, ahead of ${nm2} (${fmtA(second.score)}). The three hosts’ likely ranges overlap, so the order could be chance.`;
 }
 function pressText(){
   const lead = standingsLine() || goldenLine();

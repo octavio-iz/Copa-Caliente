@@ -9,7 +9,7 @@ This is the final record of the tournament. The numbers change only when an erro
 1. Matches 6, 20 and 36 are late kickoffs that had been filed a day early.
 2. The 1961–1990 normals came from ERA5-Land, a finer dataset, while the 2026 temperatures came from ERA5. The two can differ by several degrees near water: in Toronto the old normals were about 3.7°C too low for a fair comparison. Both sides now use ERA5.
 
-Together they moved the count of matches above normal from 67 to 60, Canada from +3.3 to +1.5°C, Mexico from +1.7 to +0.6, the USA from +0.9 to +0.5, and the CAPSWAS.
+Together they moved the count of matches above normal from 67 to 60, Canada from +3.3 to +1.5°C, Mexico from +1.7 to +0.6, the USA from +0.9 to +0.5, and the count of capitals above normal from 40 to 42 of 48. The three hosts' likely ranges now overlap, so their order could be chance.
 
 Page: https://octavio-iz.github.io/Copa-Caliente/
 
@@ -52,7 +52,7 @@ It needs Python 3.8 or newer and an internet connection, nothing else. If `resul
 | Top 10 matches: High, vs normal, Feels like | top 10 by score, temperature or feels-like | `tmax`, the score, and `results.json` → `matches[id].feels_max` |
 | Capital scores (fixtures and World Table) | capital's high on that matchday minus its normal | `results.json` → `capitals[code][date]`, minus `baselines.json` → `capitals[code][date]` |
 | "X of 48 capitals above normal" | count of nations whose average capital score, rounded to 0.1°C as shown, is above 0 | same |
-| Pre-season form, "since USA '94 / México '86" | June–July average of the host cities: 1991–2020 minus 1961–1990; and 2016–2025 minus the ten years up to that World Cup | `baselines.json` → `preseason`, `since` |
+| Pre-season form, "since USA '94 / México '86" | June–July average of the host cities: 1991–2020 minus 1961–1990; and 2016–2025 minus the ten years up to that World Cup (the original builder's recent years weren't recorded; 2016–2025 was chosen in December 2026) | `baselines.json` → `preseason`, `since` |
 | City card normal | average of the city's normals over the tournament | `baselines.json` → `cities[city]` |
 | 39 days, 34 matchdays | June 11 to July 19; five of those days had no match | fixed dates |
 | Knockout teams and the final result | as published by FIFA | FIFA, "World Cup 2026 Knockout Stages: All the results up to the final" |
